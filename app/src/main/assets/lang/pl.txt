@@ -862,3 +862,10 @@ The speech received from the WebSDR is transcribed and translated by Google Gemi
 Translation: Google key refused (SET > Translation)	Tłumaczenie: klucz Google odrzucony (SET > Tłumaczenie)
 Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Tłumaczenie: w telefonie nie ma głosu „{0}” (Ustawienia > Język > Zamiana tekstu na mowę)
 Translation: phone speech synthesis unavailable	Tłumaczenie: synteza mowy telefonu jest niedostępna
+FM squelch…	Squelch FM…
+FM squelch	Squelch FM
+In FM the sound is muted while the signal is too weak (hiss only). Set the slider just above the level measured when nobody is transmitting. 0 = no squelch. Only works in FM.	W FM dźwięk jest wyciszany, dopóki sygnał jest zbyt słaby (sam szum). Ustaw suwak tuż nad poziomem mierzonym, gdy nikt nie nadaje. 0 = bez squelcha. Działa tylko w FM.
+off	wył.
+Received signal: {0}	Odbierany sygnał: {0}
+Received signal: no sound measured	Odbierany sygnał: nie zmierzono dźwięku
+The current mode is not FM: the squelch only works in FM.	Bieżący tryb nie jest FM: squelch działa tylko w FM.

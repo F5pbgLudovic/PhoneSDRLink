@@ -862,3 +862,10 @@ The speech received from the WebSDR is transcribed and translated by Google Gemi
 Translation: Google key refused (SET > Translation)	Fordítás: a Google-kulcsot elutasították (SET > Fordítás)
 Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Fordítás: nincs „{0}” hang a telefonon (Beállítások > Nyelv > Szövegfelolvasás)
 Translation: phone speech synthesis unavailable	Fordítás: a telefon beszédszintézise nem érhető el
+FM squelch…	FM squelch…
+FM squelch	FM squelch
+In FM the sound is muted while the signal is too weak (hiss only). Set the slider just above the level measured when nobody is transmitting. 0 = no squelch. Only works in FM.	FM-ben a hang elnémul, amíg a jel túl gyenge (csak zaj). Állítsa a csúszkát kicsivel a mért szint fölé, amikor senki sem ad. 0 = nincs squelch. Csak FM-ben működik.
+off	ki
+Received signal: {0}	Vett jel: {0}
+Received signal: no sound measured	Vett jel: nincs mért hang
+The current mode is not FM: the squelch only works in FM.	A jelenlegi mód nem FM: a squelch csak FM-ben működik.

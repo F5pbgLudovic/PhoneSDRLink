@@ -862,3 +862,10 @@ The speech received from the WebSDR is transcribed and translated by Google Gemi
 Translation: Google key refused (SET > Translation)	Vertaling: Google-sleutel geweigerd (SET > Vertaling)
 Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Vertaling: geen stem „{0}” in de telefoon (Instellingen > Taal > Tekst-naar-spraak)
 Translation: phone speech synthesis unavailable	Vertaling: spraaksynthese van de telefoon niet beschikbaar
+FM squelch…	FM-squelch…
+FM squelch	FM-squelch
+In FM the sound is muted while the signal is too weak (hiss only). Set the slider just above the level measured when nobody is transmitting. 0 = no squelch. Only works in FM.	In FM wordt het geluid gedempt zolang het signaal te zwak is (alleen ruis). Zet de schuifregelaar net boven het niveau dat wordt gemeten als niemand zendt. 0 = geen squelch. Werkt alleen in FM.
+off	uit
+Received signal: {0}	Ontvangen signaal: {0}
+Received signal: no sound measured	Ontvangen signaal: geen geluid gemeten
+The current mode is not FM: the squelch only works in FM.	De huidige modus is geen FM: de squelch werkt alleen in FM.

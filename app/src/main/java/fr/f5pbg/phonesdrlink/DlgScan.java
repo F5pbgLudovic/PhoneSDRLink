@@ -186,7 +186,7 @@ final class DlgScan {
         spSnr.setAlpha(0.4f);
         col.addView(pair(cell(lblDwell, dw), cell(chkPause, spPause)));
         ArrayList<String> bk = new ArrayList<String>();
-        for (int i = 1; i <= 99; i++) bk.add(String.valueOf(i));
+        for (int i = 0; i <= 99; i++) bk.add(String.valueOf(i));
         spBack = Ui.spinner(a, bk);
         spBack.setEnabled(false);
         spBack.setAlpha(0.4f);
@@ -262,7 +262,7 @@ final class DlgScan {
         int qi = 9;
         for (int i = 0; i < SNRS.length; i++) if (SNRS[i] == p.snrDb) qi = i;
         spSnr.setSelection(qi);
-        spBack.setSelection(Math.max(1, Math.min(99, p.back)) - 1);
+        spBack.setSelection(Math.max(0, Math.min(99, p.back)));
         rbFreq.setChecked(p.type == 0);
         rbMem.setChecked(p.type == 1);
         showType();
@@ -315,7 +315,7 @@ final class DlgScan {
         chkPause.setChecked(false);
         spPause.setSelection(5);
         spSnr.setSelection(9);
-        spBack.setSelection(0);
+        spBack.setSelection(1);
         if (rbFreq.isChecked()) {
             txtStart.setText("");
             txtEnd.setText("");
@@ -346,7 +346,7 @@ final class DlgScan {
         p.memDwell = DWELLS[Math.max(0, spDwellM.getSelectedItemPosition())];
         p.pauseSec = chkPause.isChecked() ? PAUSES[Math.max(0, spPause.getSelectedItemPosition())] : 0;
         p.snrDb = SNRS[Math.max(0, spSnr.getSelectedItemPosition())];
-        p.back = Math.max(0, spBack.getSelectedItemPosition()) + 1;
+        p.back = Math.max(0, spBack.getSelectedItemPosition());
         int mi = spMode.getSelectedItemPosition();
         p.mode = mi <= 0 ? "" : MainActivity.MODES[mi - 1];
         for (int i = 0; i < zoneRows.size(); i++) {

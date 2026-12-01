@@ -862,3 +862,10 @@ The speech received from the WebSDR is transcribed and translated by Google Gemi
 Translation: Google key refused (SET > Translation)	Tulkojums: Google atslēga noraidīta (SET > Tulkojums)
 Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Tulkojums: tālrunī nav balss „{0}“ (Iestatījumi > Valoda > Teksta pārvēršana runā)
 Translation: phone speech synthesis unavailable	Tulkojums: tālruņa runas sintēze nav pieejama
+FM squelch…	FM squelch…
+FM squelch	FM squelch
+In FM the sound is muted while the signal is too weak (hiss only). Set the slider just above the level measured when nobody is transmitting. 0 = no squelch. Only works in FM.	FM režīmā skaņa tiek izslēgta, kamēr signāls ir pārāk vājš (tikai troksnis). Iestatiet slīdni nedaudz virs līmeņa, kas izmērīts, kad neviens nepārraida. 0 = bez squelch. Darbojas tikai FM režīmā.
+off	izsl.
+Received signal: {0}	Uztvertais signāls: {0}
+Received signal: no sound measured	Uztvertais signāls: skaņa nav izmērīta
+The current mode is not FM: the squelch only works in FM.	Pašreizējais režīms nav FM: squelch darbojas tikai FM režīmā.

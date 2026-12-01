@@ -618,8 +618,8 @@ public class MainActivity extends Activity {
     }
 
     void chooseBarPlace() {
-        Ui.choose(this, Lang.T("Barre de réglage", "Tuning bar"), new String[] { Lang.T("Haut de l'écran", "Top of the screen"), Lang.T("Bas de l'écran", "Bottom of the screen") }, new Ui.Index() {
-            public void chose(int i) { st.barBottom = i == 1; st.save(); placeBar(); }
+        Ui.choose(this, Lang.T("Barre de réglage", "Tuning bar"), new String[] { Lang.T("Haut de l'écran", "Top of the screen"), Lang.T("Bas de l'écran", "Bottom of the screen"), Lang.T("Squelch FM…", "FM squelch…") }, new Ui.Index() {
+            public void chose(int i) { if (i == 2) { DlgSquelch.show(MainActivity.this); return; } st.barBottom = i == 1; st.save(); placeBar(); }
         });
     }
     // Rond « INIT » : relance le WebSDR (rechargement de la page) quand le son s'est arrêté.
@@ -1185,8 +1185,16 @@ public class MainActivity extends Activity {
 
     boolean notchSent;
 
+    // Squelch FM : seulement en FM ; meter = true pendant la fenêtre de réglage (la jauge a besoin de l'analyse même sans squelch).
+    boolean sqDialogOpen;   // fenêtre « Squelch FM » ouverte : la jauge doit rester alimentée même si l'audio est réappliqué
+    void applySquelch(boolean meter) {
+        int lv = "FM".equals(mode) ? st.fmSq : 0;
+        js("if(window.__sdrlink&&__sdrlink.setSquelch)__sdrlink.setSquelch(" + lv + "," + (meter || sqDialogOpen) + ");");
+    }
+
     void applyAudio() {
         applyVolume();
+        applySquelch(false);
         notchSent = notchNow();
         js("if(window.__sdrlink)__sdrlink.setWatch(" + st.autoReload + ");");
         js("if(window.__sdrlink)__sdrlink.setEco(" + st.eco + ");");
@@ -1553,6 +1561,7 @@ public class MainActivity extends Activity {
         noteBandMode();
         syncBw(true);
         setSdr(0, toSdr(m));
+        applySquelch(false);
         updateDisplays();
         saveSoon();
     }
@@ -1902,7 +1911,7 @@ public class MainActivity extends Activity {
             h.removeCallbacks(scanTick);
             holdFromHz = scanHz; holdFromIdx = scanIndex;   // fréquence où le signal a été repéré : le scan reprendra après elle
             // le signal mesuré vient en fait de la fréquence précédente (le son arrive après le réglage) : retour d un pas
-            int back = Math.max(1, st.scanBack);
+            int back = Math.max(0, st.scanBack);
             if (st.scanType == 0) { long f = scanHz; for (int i = 0; i < back; i++) { long g = scanRun.prev(f); if (g < 0) break; f = g; } if (f != scanHz) { scanHz = f; scanTune(); } }
             else if (scanMems.size() > 1) { int n = scanMems.size(); scanIndex = ((scanIndex - back) % n + n) % n; scanTune(); }
             scanHolding = true;

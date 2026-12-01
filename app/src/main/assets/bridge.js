@@ -99,7 +99,7 @@
     var master = function (ctx) {
       if (!ctx.__sdrlinkIn) {
         var input = ctx.createGain(), g = ctx.createGain();
-        g.gain.value = L.volume;
+        g.gain.value = L.volume * (L.sqShut ? 0 : 1);
         origConnect.call(input, g);
         origConnect.call(g, ctx.destination);
         ctx.__sdrlinkLinks = [[input, g]];
@@ -112,6 +112,7 @@
         if (L.eqOn) eq(ctx);
         if (L.watchOn) watch(ctx);
         if (L.snrOn) snrNode(ctx);
+        if (L.fmSqOn) sqNode(ctx);
       }
       return ctx.__sdrlinkIn;
     };
@@ -561,6 +562,84 @@
       }
       return Math.round(best * 10) / 10;
     };
+
+    // Squelch FM (1.37) : un analyseur sur l'entrée commune mesure la qualité du signal FM = niveau moyen de la voix (300 à 2800 Hz)
+    // moins niveau moyen du bruit aigu (4 à 8 kHz, ou 2,8 à 4 kHz si la page ne donne rien de plus haut). Un signal FM porteur fait
+    // tomber le bruit aigu ; sans signal le souffle monte avec la fréquence. La mesure est ramenée à 0-100 (-10 dB = 0, +30 dB = 100).
+    // La page est coupée (gain 0) tant que la mesure reste sous le seuil ; réouverture immédiate, fermeture après 0,3 s sous seuil - 4.
+    L.sqLevel = 0;      // 0 = squelch absent
+    L.fmSqOn = false;   // analyseur demandé (squelch ou jauge de la fenêtre de réglage)
+    L.sqShut = false;
+    L.sqMeter = -1;
+    var sqLow = 0;   // instant où la mesure est passée sous le seuil (0 = au-dessus)
+    var sqNode = function (ctx) {
+      if (ctx.__sdrlinkSq || !ctx.__sdrlinkIn || !ctx.createAnalyser) return;
+      var a = ctx.__sdrlinkSq = ctx.createAnalyser();
+      a.fftSize = 2048;
+      a.smoothingTimeConstant = 0.6;
+      origConnect.call(ctx.__sdrlinkIn, a);
+      a.buf = new Float32Array(a.frequencyBinCount);
+    };
+    var applyGain = function () {
+      var v = L.volume * (L.sqShut ? 0 : 1);
+      for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = v;
+      var media = document.querySelectorAll('audio,video');
+      for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, v);
+    };
+    L.applyGain = applyGain;
+    // lv : 0 = sans squelch, 1 à 100 = seuil ; meter : true pour la jauge de la fenêtre de réglage (analyse même sans squelch).
+    L.setSquelch = function (lv, meter) {
+      L.sqLevel = Math.max(0, Math.min(100, lv | 0));
+      L.fmSqOn = L.sqLevel > 0 || !!meter;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i];
+        if (L.fmSqOn) sqNode(c);
+        else if (c.__sdrlinkSq) { try { origDisconnect.call(c.__sdrlinkIn, c.__sdrlinkSq); } catch (e) { } c.__sdrlinkSq = null; }
+      }
+      if (!L.fmSqOn) L.sqMeter = -1;
+      if (L.sqLevel === 0 && L.sqShut) { L.sqShut = false; applyGain(); }
+    };
+    L.sqRead = function () { return L.sqMeter >= 0 ? L.sqMeter + (L.sqShut ? 1000 : 0) : -1; };
+    L.sqDiag = 0;
+    var sqMeasure = function () {
+      var best = -1, diag = 0;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i], a = c.__sdrlinkSq;
+        if (!a) { diag = Math.max(diag, 1); continue; }
+        if (c.state !== 'running') { diag = Math.max(diag, 2); continue; }
+        try {
+          a.getFloatFrequencyData(a.buf);
+          var hz = c.sampleRate / a.fftSize, n = a.buf.length;
+          var avg = function (f1, f2) {
+            var lo = Math.max(1, Math.round(f1 / hz)), hi = Math.min(n - 1, Math.round(f2 / hz)), s = 0, m = 0;
+            for (var k = lo; k <= hi; k++) if (a.buf[k] > -200) { s += a.buf[k]; m++; }
+            return m > 3 ? s / m : null;
+          };
+          // Limite haute du spectre occupé (la page peut n'envoyer que 4 ou 5 kHz de son) : le bruit aigu est pris juste en dessous.
+          var top = 0, pk = -200;
+          for (var q = 1; q < n; q++) if (a.buf[q] > pk) pk = a.buf[q];
+          for (var q2 = n - 1; q2 > 1; q2--) if (a.buf[q2] > pk - 55) { top = q2; break; }
+          var topHz = top * hz, voice, noise;
+          if (topHz > 3300) { voice = avg(300, 2800); noise = avg(Math.max(2800, topHz * 0.7), topHz * 0.95); }
+          else { voice = avg(300, topHz * 0.55); noise = avg(topHz * 0.75, topHz * 0.97); }   // son étroit : le haut de la bande occupée sert de bruit
+          if (voice === null || noise === null) { diag = Math.max(diag, 3); continue; }
+          var r = Math.max(0, Math.min(100, (voice - noise + 10) * 2.5));
+          if (r > best) best = r;
+        } catch (e) { diag = 4; }
+      }
+      L.sqDiag = L.ctxs.length ? diag : 5;
+      return best;
+    };
+    setInterval(function () {
+      if (!L.fmSqOn) return;
+      var m = sqMeasure();
+      if (m < 0) return;   // pas de son qui tourne : rien ne change
+      L.sqMeter = Math.round(m);
+      if (L.sqLevel <= 0) return;
+      var now = Date.now();
+      if (m >= L.sqLevel) { sqLow = 0; if (L.sqShut) { L.sqShut = false; applyGain(); } }
+      else if (m < L.sqLevel - 10) { if (!sqLow) sqLow = now; if (now - sqLow >= 300 && !L.sqShut) { L.sqShut = true; applyGain(); } }
+    }, 60);
     // Réveil de l'écran : les contextes audio suspendus repartent, et pendant 'secs' secondes on écoute si le son revient.
     L.wake = function (secs) {
       L.wakeUntil = Date.now() + (secs || 8) * 1000;
@@ -624,6 +703,7 @@
   // v : 0 à 1. Agit aussi sur les éléments <audio>/<video> éventuels.
   L.setVolume = function (v) {
     L.volume = v;
+    if (L.applyGain) { L.applyGain(); return; }
     for (var i = 0; i < L.gains.length; i++) L.gains[i].gain.value = v;
     var media = document.querySelectorAll('audio,video');
     for (var j = 0; j < media.length; j++) media[j].volume = Math.min(1, v);
