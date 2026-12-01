@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (forstærket mellemtone)
 Equalizer on	Equalizer til
 Preset…	Forudindstilling…
 10-band equalizer — PhoneSDRLink	10-bånds equalizer — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 langsom, 0 normal, 10 hurtig)
+(the other one takes over if needed)	(den anden tager over ved behov)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Opret en gratis nøgle (Google-konto): åbn siden nedenfor, »Create API key«, og kopiér nøglen.
+2. Paste the key here:	2. Indsæt nøglen her:
+Automatic (translation language)	Automatisk (oversættelsens sprog)
+Clear	Ryd
+Gemini model:	Gemini-model:
+key accepted ✓	nøglen godkendt ✓
+key refused by Google	nøglen afvist af Google
+listening…	lytter…
+model "{0}" unknown to Google	modellen »{0}« er ukendt for Google
+Mute received audio while reading	Slå modtaget lyd fra under oplæsningen
+no answer from Google (Internet connection?)	intet svar fra Google (internetforbindelse?)
+paste the key first	indsæt nøglen først
+Read the translation aloud	Læs oversættelsen højt
+Show	Vis
+Speed:	Hastighed:
+Test the key	Afprøv nøglen
+testing…	afprøver…
+Translate into:	Oversæt til:
+translating…	oversætter…
+Translation	Oversættelse
+Translation off	Oversættelse fra
+Translation on	Oversættelse til
+Translation on (into: {0})	Oversættelse til (på: {0})
+Translation: {0}	Oversættelse: {0}
+Translation: Google answered {0}	Oversættelse: Google svarede {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Oversættelse: Googles dagskvote er opbrugt, intet mere sendes; fortsætter omkring {0}
+Translation: Google free quota reached, new try in 1 minute	Oversættelse: Googles gratis kvote er opbrugt, nyt forsøg om 1 minut
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Oversættelse: Googles servere er overbelastede (ikke et kvoteproblem), nyt forsøg om få sekunder
+Translation: no answer from Google (Internet connection?)	Oversættelse: intet svar fra Google (internetforbindelse?)
+Voice:	Stemme:
+No sound to translate in this page	Ingen lyd at oversætte på denne side
+Paste	Indsæt
+Paste the free Google key first.	Indsæt først den gratis Google-nøgle.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Den tale, der modtages fra WebSDR'en, transskriberes og oversættes af Google Gemini, gratis med en personlig nøgle (daglig kvote). Den modtagne lyd sendes til Google under oversættelsen. Et langt tryk på SET starter eller stopper oversættelsen. Godt resultat med et stærkt og rent signal; med et svagt signal tager genkendelsen fejl.
+Translation: Google key refused (SET > Translation)	Oversættelse: Google-nøglen er afvist (SET > Oversættelse)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Oversættelse: ingen stemme „{0}“ i telefonen (Indstillinger > Sprog > Tekst til tale)
+Translation: phone speech synthesis unavailable	Oversættelse: telefonens talesyntese er ikke tilgængelig

@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (kiemelt közepek)
 Equalizer on	Ekvalizer be
 Preset…	Előbeállítás…
 10-band equalizer — PhoneSDRLink	10 sávos ekvalizer — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 lassú, 0 normál, 10 gyors)
+(the other one takes over if needed)	(szükség esetén a másik veszi át)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Hozzon létre ingyenes kulcsot (Google-fiók): nyissa meg az alábbi oldalt, „Create API key”, majd másolja ki a kulcsot.
+2. Paste the key here:	2. Illessze be ide a kulcsot:
+Automatic (translation language)	Automatikus (a fordítás nyelve)
+Clear	Törlés
+Gemini model:	Gemini modell:
+key accepted ✓	kulcs elfogadva ✓
+key refused by Google	a Google elutasította a kulcsot
+listening…	figyelés…
+model "{0}" unknown to Google	a(z) „{0}” modellt a Google nem ismeri
+Mute received audio while reading	A vett hang némítása felolvasás közben
+no answer from Google (Internet connection?)	nincs válasz a Google-tól (internetkapcsolat?)
+paste the key first	előbb illessze be a kulcsot
+Read the translation aloud	Fordítás felolvasása
+Show	Mutat
+Speed:	Sebesség:
+Test the key	Kulcs kipróbálása
+testing…	próba…
+Translate into:	Fordítás erre:
+translating…	fordítás…
+Translation	Fordítás
+Translation off	Fordítás ki
+Translation on	Fordítás be
+Translation on (into: {0})	Fordítás be (nyelv: {0})
+Translation: {0}	Fordítás: {0}
+Translation: Google answered {0}	Fordítás: a Google válasza {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Fordítás: elfogyott a Google napi kerete, nem megy el több kérés; folytatás kb. {0}
+Translation: Google free quota reached, new try in 1 minute	Fordítás: elfogyott az ingyenes Google-keret, új próba 1 perc múlva
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Fordítás: a Google szerverei túlterheltek (nem keretprobléma), új próba néhány másodperc múlva
+Translation: no answer from Google (Internet connection?)	Fordítás: nincs válasz a Google-tól (internetkapcsolat?)
+Voice:	Hang:
+No sound to translate in this page	Ezen az oldalon nincs lefordítandó hang
+Paste	Beillesztés
+Paste the free Google key first.	Először illessze be az ingyenes Google-kulcsot.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	A WebSDR-ről érkező beszédet a Google Gemini átírja és lefordítja, ingyen, személyes kulccsal (napi keret). A vett hang a fordítás alatt a Google-hoz kerül. A SET gomb hosszú megnyomása elindítja vagy leállítja a fordítást. Erős, tiszta jelnél jó az eredmény; gyenge jelnél a felismerés téved.
+Translation: Google key refused (SET > Translation)	Fordítás: a Google-kulcsot elutasították (SET > Fordítás)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Fordítás: nincs „{0}” hang a telefonon (Beállítások > Nyelv > Szövegfelolvasás)
+Translation: phone speech synthesis unavailable	Fordítás: a telefon beszédszintézise nem érhető el

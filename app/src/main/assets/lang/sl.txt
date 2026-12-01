@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (poudarjene sredine)
 Equalizer on	Izenačevalnik vklopljen
 Preset…	Prednastavitev…
 10-band equalizer — PhoneSDRLink	10-pasovni izenačevalnik — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 počasi, 0 običajno, 10 hitro)
+(the other one takes over if needed)	(po potrebi prevzame drugi)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Ustvarite brezplačni ključ (račun Google): odprite spodnjo stran, »Create API key«, nato kopirajte ključ.
+2. Paste the key here:	2. Sem prilepite ključ:
+Automatic (translation language)	Samodejno (jezik prevoda)
+Clear	Počisti
+Gemini model:	Model Gemini:
+key accepted ✓	ključ sprejet ✓
+key refused by Google	Google je zavrnil ključ
+listening…	poslušam…
+model "{0}" unknown to Google	model »{0}« Googlu ni znan
+Mute received audio while reading	Utišaj sprejeti zvok med branjem
+no answer from Google (Internet connection?)	Google ne odgovarja (internetna povezava?)
+paste the key first	najprej prilepite ključ
+Read the translation aloud	Prevod beri na glas
+Show	Prikaži
+Speed:	Hitrost:
+Test the key	Preizkusi ključ
+testing…	preizkušam…
+Translate into:	Prevedi v:
+translating…	prevajam…
+Translation	Prevod
+Translation off	Prevod izklopljen
+Translation on	Prevod vklopljen
+Translation on (into: {0})	Prevod vklopljen (v: {0})
+Translation: {0}	Prevod: {0}
+Translation: Google answered {0}	Prevod: Google je odgovoril {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Prevod: dosežena dnevna kvota Google, nič več se ne pošilja; nadaljevanje okoli {0}
+Translation: Google free quota reached, new try in 1 minute	Prevod: dosežena brezplačna kvota Google, nov poskus čez 1 minuto
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Prevod: Googlovi strežniki preobremenjeni (ne gre za kvoto), nov poskus čez nekaj sekund
+Translation: no answer from Google (Internet connection?)	Prevod: Google ne odgovarja (internetna povezava?)
+Voice:	Glas:
+No sound to translate in this page	Na tej strani ni zvoka za prevajanje
+Paste	Prilepi
+Paste the free Google key first.	Najprej prilepite brezplačni ključ Google.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Govor, prejet iz WebSDR, Google Gemini prepiše in prevede, brezplačno z osebnim ključem (dnevna kvota). Prejeti zvok se med prevajanjem pošilja Googlu. Dolg pritisk na SET zažene ali ustavi prevajanje. Dober rezultat pri močnem in čistem signalu; pri šibkem signalu prepoznavanje dela napake.
+Translation: Google key refused (SET > Translation)	Prevod: ključ Google je bil zavrnjen (SET > Prevod)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Prevod: v telefonu ni glasu „{0}“ (Nastavitve > Jezik > Pretvorba besedila v govor)
+Translation: phone speech synthesis unavailable	Prevod: govorna sinteza telefona ni na voljo

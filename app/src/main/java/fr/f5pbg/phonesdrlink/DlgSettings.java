@@ -98,6 +98,10 @@ final class DlgSettings {
             public void onClick(View v) { showHeadset(a, (Button) v); }
         });
         Ui.paint(headB, st.headsetStop, Ui.on());
+        final Button trB = add(col, a, Lang.T("Traduction", "Translation"), new View.OnClickListener() {
+            public void onClick(View v) { d.dismiss(); DlgTranslate.show(a); }   // appui long sur SET : marche / arrêt
+        });
+        Ui.paint(trB, a.tr != null, Ui.on());
         add(col, a, Lang.T("Couleurs…", "Colours…"), new View.OnClickListener() {
             public void onClick(View v) { showColors(a); }
         });

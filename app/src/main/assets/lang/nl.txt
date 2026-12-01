@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (versterkte middentonen)
 Equalizer on	Equalizer aan
 Preset…	Voorinstelling…
 10-band equalizer — PhoneSDRLink	10-bands equalizer — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 langzaam, 0 normaal, 10 snel)
+(the other one takes over if needed)	(het andere neemt het zo nodig over)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Maak een gratis sleutel (Google-account): open de pagina hieronder, "Create API key", en kopieer de sleutel.
+2. Paste the key here:	2. Plak de sleutel hier:
+Automatic (translation language)	Automatisch (taal van de vertaling)
+Clear	Wissen
+Gemini model:	Gemini-model:
+key accepted ✓	sleutel geaccepteerd ✓
+key refused by Google	sleutel geweigerd door Google
+listening…	luisteren…
+model "{0}" unknown to Google	model "{0}" onbekend bij Google
+Mute received audio while reading	Ontvangen geluid dempen tijdens het voorlezen
+no answer from Google (Internet connection?)	geen antwoord van Google (internetverbinding?)
+paste the key first	plak eerst de sleutel
+Read the translation aloud	Vertaling hardop voorlezen
+Show	Tonen
+Speed:	Snelheid:
+Test the key	Sleutel testen
+testing…	testen…
+Translate into:	Vertalen naar:
+translating…	vertalen…
+Translation	Vertaling
+Translation off	Vertaling uit
+Translation on	Vertaling aan
+Translation on (into: {0})	Vertaling aan (naar: {0})
+Translation: {0}	Vertaling: {0}
+Translation: Google answered {0}	Vertaling: Google antwoordde {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Vertaling: dagquotum van Google bereikt, er wordt niets meer verstuurd; hervat rond {0}
+Translation: Google free quota reached, new try in 1 minute	Vertaling: gratis Google-quotum bereikt, nieuwe poging over 1 minuut
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Vertaling: Google-servers overbelast (geen quotaprobleem), nieuwe poging over enkele seconden
+Translation: no answer from Google (Internet connection?)	Vertaling: geen antwoord van Google (internetverbinding?)
+Voice:	Stem:
+No sound to translate in this page	Geen geluid om te vertalen op deze pagina
+Paste	Plakken
+Paste the free Google key first.	Plak eerst de gratis Google-sleutel.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	De spraak die van de WebSDR wordt ontvangen, wordt door Google Gemini getranscribeerd en vertaald, gratis met een persoonlijke sleutel (dagquotum). Het ontvangen geluid wordt tijdens het vertalen naar Google gestuurd. Lang drukken op SET start of stopt de vertaling. Goed resultaat bij een sterk, schoon signaal; bij een zwak signaal maakt de herkenning fouten.
+Translation: Google key refused (SET > Translation)	Vertaling: Google-sleutel geweigerd (SET > Vertaling)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Vertaling: geen stem „{0}” in de telefoon (Instellingen > Taal > Tekst-naar-spraak)
+Translation: phone speech synthesis unavailable	Vertaling: spraaksynthese van de telefoon niet beschikbaar

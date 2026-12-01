@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (pastiprināti vidējie)
 Equalizer on	Ekvalaizers ieslēgts
 Preset…	Sagatave…
 10-band equalizer — PhoneSDRLink	10 joslu ekvalaizers — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 lēni, 0 parasti, 10 ātri)
+(the other one takes over if needed)	(vajadzības gadījumā pārņem otrs)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Izveidojiet bezmaksas atslēgu (Google konts): atveriet zemāk norādīto lapu, «Create API key», tad nokopējiet atslēgu.
+2. Paste the key here:	2. Ielīmējiet atslēgu šeit:
+Automatic (translation language)	Automātiski (tulkojuma valoda)
+Clear	Notīrīt
+Gemini model:	Gemini modelis:
+key accepted ✓	atslēga pieņemta ✓
+key refused by Google	Google noraidīja atslēgu
+listening…	klausās…
+model "{0}" unknown to Google	Google nepazīst modeli «{0}»
+Mute received audio while reading	Izslēgt uztverto skaņu lasīšanas laikā
+no answer from Google (Internet connection?)	nav atbildes no Google (interneta savienojums?)
+paste the key first	vispirms ielīmējiet atslēgu
+Read the translation aloud	Lasīt tulkojumu skaļi
+Show	Rādīt
+Speed:	Ātrums:
+Test the key	Pārbaudīt atslēgu
+testing…	pārbauda…
+Translate into:	Tulkot uz:
+translating…	tulko…
+Translation	Tulkojums
+Translation off	Tulkojums izslēgts
+Translation on	Tulkojums ieslēgts
+Translation on (into: {0})	Tulkojums ieslēgts (uz: {0})
+Translation: {0}	Tulkojums: {0}
+Translation: Google answered {0}	Tulkojums: Google atbildēja {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Tulkojums: sasniegta Google dienas kvota, nekas vairs netiek sūtīts; atsāks ap {0}
+Translation: Google free quota reached, new try in 1 minute	Tulkojums: sasniegta Google bezmaksas kvota, jauns mēģinājums pēc 1 minūtes
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Tulkojums: Google serveri ir pārslogoti (tā nav kvotas problēma), jauns mēģinājums pēc dažām sekundēm
+Translation: no answer from Google (Internet connection?)	Tulkojums: nav atbildes no Google (interneta savienojums?)
+Voice:	Balss:
+No sound to translate in this page	Šajā lapā nav skaņas, ko tulkot
+Paste	Ielīmēt
+Paste the free Google key first.	Vispirms ielīmējiet bezmaksas Google atslēgu.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	No WebSDR saņemto runu Google Gemini transkribē un tulko bez maksas ar personisko atslēgu (dienas kvota). Saņemtā skaņa tulkošanas laikā tiek sūtīta Google. Ilgi nospiežot SET, tulkošana sākas vai apstājas. Labs rezultāts ar spēcīgu un tīru signālu; ar vāju signālu atpazīšana kļūdās.
+Translation: Google key refused (SET > Translation)	Tulkojums: Google atslēga noraidīta (SET > Tulkojums)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Tulkojums: tālrunī nav balss „{0}“ (Iestatījumi > Valoda > Teksta pārvēršana runā)
+Translation: phone speech synthesis unavailable	Tulkojums: tālruņa runas sintēze nav pieejama

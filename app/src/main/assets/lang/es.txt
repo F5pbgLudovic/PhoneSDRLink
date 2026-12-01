@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (medios realzados)
 Equalizer on	Ecualizador activado
 Preset…	Preajuste…
 10-band equalizer — PhoneSDRLink	Ecualizador de 10 bandas — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 lenta, 0 normal, 10 rápida)
+(the other one takes over if needed)	(el otro toma el relevo si hace falta)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Crear una clave gratuita (cuenta de Google): abrir la página de abajo, «Create API key», y copiar la clave.
+2. Paste the key here:	2. Pegar la clave aquí:
+Automatic (translation language)	Automática (idioma de la traducción)
+Clear	Borrar
+Gemini model:	Modelo Gemini:
+key accepted ✓	clave aceptada ✓
+key refused by Google	clave rechazada por Google
+listening…	escuchando…
+model "{0}" unknown to Google	modelo «{0}» desconocido para Google
+Mute received audio while reading	Silenciar el audio recibido durante la lectura
+no answer from Google (Internet connection?)	sin respuesta de Google (¿conexión a Internet?)
+paste the key first	pegue primero la clave
+Read the translation aloud	Leer la traducción en voz alta
+Show	Mostrar
+Speed:	Velocidad:
+Test the key	Probar la clave
+testing…	probando…
+Translate into:	Traducir a:
+translating…	traduciendo…
+Translation	Traducción
+Translation off	Traducción desactivada
+Translation on	Traducción activada
+Translation on (into: {0})	Traducción activada (a: {0})
+Translation: {0}	Traducción: {0}
+Translation: Google answered {0}	Traducción: Google respondió {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Traducción: cuota diaria de Google alcanzada, ya no se envía nada; se reanuda hacia las {0}
+Translation: Google free quota reached, new try in 1 minute	Traducción: cuota gratuita de Google alcanzada, nuevo intento en 1 minuto
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Traducción: servidores de Google saturados (no es un problema de cuota), nuevo intento en unos segundos
+Translation: no answer from Google (Internet connection?)	Traducción: sin respuesta de Google (¿conexión a Internet?)
+Voice:	Voz:
+No sound to translate in this page	No hay sonido que traducir en esta página
+Paste	Pegar
+Paste the free Google key first.	Pegue primero la clave gratuita de Google.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	La voz recibida del WebSDR es transcrita y traducida por Google Gemini, gratis con una clave personal (cuota diaria). El audio recibido se envía a Google durante la traducción. Una pulsación larga en SET inicia o detiene la traducción. Buen resultado con una señal fuerte y limpia; con una señal débil, el reconocimiento se equivoca.
+Translation: Google key refused (SET > Translation)	Traducción: clave de Google rechazada (SET > Traducción)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Traducción: no hay voz «{0}» en el teléfono (Ajustes > Idioma > Síntesis de voz)
+Translation: phone speech synthesis unavailable	Traducción: síntesis de voz del teléfono no disponible

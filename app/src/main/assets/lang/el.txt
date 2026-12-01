@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (ενισχυμένα μεσαία)
 Equalizer on	Ισοσταθμιστής ενεργός
 Preset…	Προεπιλογή…
 10-band equalizer — PhoneSDRLink	Ισοσταθμιστής 10 ζωνών — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 αργά, 0 κανονικά, 10 γρήγορα)
+(the other one takes over if needed)	(το άλλο αναλαμβάνει αν χρειαστεί)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Δημιουργήστε δωρεάν κλειδί (λογαριασμός Google): ανοίξτε την παρακάτω σελίδα, «Create API key», και αντιγράψτε το κλειδί.
+2. Paste the key here:	2. Επικολλήστε το κλειδί εδώ:
+Automatic (translation language)	Αυτόματη (γλώσσα της μετάφρασης)
+Clear	Καθαρισμός
+Gemini model:	Μοντέλο Gemini:
+key accepted ✓	το κλειδί έγινε δεκτό ✓
+key refused by Google	η Google απέρριψε το κλειδί
+listening…	ακρόαση…
+model "{0}" unknown to Google	το μοντέλο «{0}» είναι άγνωστο στην Google
+Mute received audio while reading	Σίγαση του λαμβανόμενου ήχου κατά την ανάγνωση
+no answer from Google (Internet connection?)	καμία απάντηση από την Google (σύνδεση στο Internet;)
+paste the key first	επικολλήστε πρώτα το κλειδί
+Read the translation aloud	Ανάγνωση της μετάφρασης φωναχτά
+Show	Εμφάνιση
+Speed:	Ταχύτητα:
+Test the key	Δοκιμή κλειδιού
+testing…	δοκιμή…
+Translate into:	Μετάφραση σε:
+translating…	μετάφραση…
+Translation	Μετάφραση
+Translation off	Μετάφραση ανενεργή
+Translation on	Μετάφραση ενεργή
+Translation on (into: {0})	Μετάφραση ενεργή (σε: {0})
+Translation: {0}	Μετάφραση: {0}
+Translation: Google answered {0}	Μετάφραση: η Google απάντησε {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Μετάφραση: εξαντλήθηκε το ημερήσιο όριο της Google, δεν αποστέλλεται τίποτα άλλο· συνέχεια περίπου στις {0}
+Translation: Google free quota reached, new try in 1 minute	Μετάφραση: εξαντλήθηκε το δωρεάν όριο της Google, νέα προσπάθεια σε 1 λεπτό
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Μετάφραση: οι διακομιστές της Google είναι υπερφορτωμένοι (δεν είναι θέμα ορίου), νέα προσπάθεια σε λίγα δευτερόλεπτα
+Translation: no answer from Google (Internet connection?)	Μετάφραση: καμία απάντηση από την Google (σύνδεση στο Internet;)
+Voice:	Φωνή:
+No sound to translate in this page	Δεν υπάρχει ήχος για μετάφραση σε αυτή τη σελίδα
+Paste	Επικόλληση
+Paste the free Google key first.	Επικολλήστε πρώτα το δωρεάν κλειδί της Google.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Η ομιλία που λαμβάνεται από το WebSDR μεταγράφεται και μεταφράζεται από το Google Gemini, δωρεάν με προσωπικό κλειδί (ημερήσια ποσόστωση). Ο ήχος που λαμβάνεται στέλνεται στη Google κατά τη μετάφραση. Το παρατεταμένο πάτημα στο SET ξεκινά ή σταματά τη μετάφραση. Καλό αποτέλεσμα με ισχυρό και καθαρό σήμα· με ασθενές σήμα η αναγνώριση κάνει λάθη.
+Translation: Google key refused (SET > Translation)	Μετάφραση: το κλειδί Google απορρίφθηκε (SET > Μετάφραση)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Μετάφραση: δεν υπάρχει φωνή «{0}» στο τηλέφωνο (Ρυθμίσεις > Γλώσσα > Μετατροπή κειμένου σε ομιλία)
+Translation: phone speech synthesis unavailable	Μετάφραση: η σύνθεση ομιλίας του τηλεφώνου δεν είναι διαθέσιμη

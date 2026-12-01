@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (medii accentuate)
 Equalizer on	Egalizor pornit
 Preset…	Presetare…
 10-band equalizer — PhoneSDRLink	Egalizor cu 10 benzi — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 lent, 0 normal, 10 rapid)
+(the other one takes over if needed)	(celălalt preia la nevoie)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Creați o cheie gratuită (cont Google): deschideți pagina de mai jos, „Create API key”, apoi copiați cheia.
+2. Paste the key here:	2. Lipiți cheia aici:
+Automatic (translation language)	Automată (limba traducerii)
+Clear	Șterge
+Gemini model:	Model Gemini:
+key accepted ✓	cheie acceptată ✓
+key refused by Google	cheie refuzată de Google
+listening…	ascult…
+model "{0}" unknown to Google	modelul „{0}” este necunoscut pentru Google
+Mute received audio while reading	Oprește sunetul recepționat în timpul citirii
+no answer from Google (Internet connection?)	niciun răspuns de la Google (conexiune la Internet?)
+paste the key first	lipiți mai întâi cheia
+Read the translation aloud	Citește traducerea cu voce tare
+Show	Arată
+Speed:	Viteză:
+Test the key	Încearcă cheia
+testing…	încercare…
+Translate into:	Tradu în:
+translating…	traducere…
+Translation	Traducere
+Translation off	Traducere oprită
+Translation on	Traducere pornită
+Translation on (into: {0})	Traducere pornită (în: {0})
+Translation: {0}	Traducere: {0}
+Translation: Google answered {0}	Traducere: Google a răspuns {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Traducere: cota zilnică Google a fost atinsă, nu se mai trimite nimic; reluare pe la {0}
+Translation: Google free quota reached, new try in 1 minute	Traducere: cota gratuită Google a fost atinsă, nouă încercare peste 1 minut
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Traducere: serverele Google sunt supraîncărcate (nu e o problemă de cotă), nouă încercare în câteva secunde
+Translation: no answer from Google (Internet connection?)	Traducere: niciun răspuns de la Google (conexiune la Internet?)
+Voice:	Voce:
+No sound to translate in this page	Pe această pagină nu există sunet de tradus
+Paste	Lipește
+Paste the free Google key first.	Lipiți mai întâi cheia Google gratuită.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	Vorbirea recepționată de la WebSDR este transcrisă și tradusă de Google Gemini, gratuit cu o cheie personală (cotă zilnică). Sunetul recepționat este trimis la Google în timpul traducerii. O apăsare lungă pe SET pornește sau oprește traducerea. Rezultat bun cu un semnal puternic și curat; cu un semnal slab, recunoașterea greșește.
+Translation: Google key refused (SET > Translation)	Traducere: cheia Google a fost respinsă (SET > Traducere)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Traducere: nu există vocea „{0}” în telefon (Setări > Limbă > Sinteză vocală)
+Translation: phone speech synthesis unavailable	Traducere: sinteza vocală a telefonului nu este disponibilă

@@ -823,3 +823,42 @@ DX (boosted midrange)	DX (võimendatud keskmikud)
 Equalizer on	Ekvalaiser sees
 Preset…	Eelseadistus…
 10-band equalizer — PhoneSDRLink	10-ribaline ekvalaiser — PhoneSDRLink
+(-10 slow, 0 normal, 10 fast)	(-10 aeglane, 0 tavaline, 10 kiire)
+(the other one takes over if needed)	(vajadusel võtab teine üle)
+1. Create a free key (Google account): open the page below, "Create API key", then copy the key.	1. Looge tasuta võti (Google'i konto): avage allolev leht, „Create API key“, seejärel kopeerige võti.
+2. Paste the key here:	2. Kleepige võti siia:
+Automatic (translation language)	Automaatne (tõlke keel)
+Clear	Tühjenda
+Gemini model:	Gemini mudel:
+key accepted ✓	võti aktsepteeritud ✓
+key refused by Google	Google lükkas võtme tagasi
+listening…	kuulan…
+model "{0}" unknown to Google	Google ei tunne mudelit „{0}“
+Mute received audio while reading	Vaigista vastuvõetud heli ettelugemise ajaks
+no answer from Google (Internet connection?)	Google ei vasta (internetiühendus?)
+paste the key first	kleepige esmalt võti
+Read the translation aloud	Loe tõlge ette
+Show	Näita
+Speed:	Kiirus:
+Test the key	Proovi võtit
+testing…	proovin…
+Translate into:	Tõlgi keelde:
+translating…	tõlgin…
+Translation	Tõlge
+Translation off	Tõlge väljas
+Translation on	Tõlge sees
+Translation on (into: {0})	Tõlge sees (keelde: {0})
+Translation: {0}	Tõlge: {0}
+Translation: Google answered {0}	Tõlge: Google vastas {0}
+Translation: Google daily quota reached, nothing more is sent; resumes around {0}	Tõlge: Google'i päevane kvoot täis, midagi enam ei saadeta; jätkub umbes {0}
+Translation: Google free quota reached, new try in 1 minute	Tõlge: Google'i tasuta kvoot täis, uus katse 1 minuti pärast
+Translation: Google servers overloaded (not a quota problem), new try in a few seconds	Tõlge: Google'i serverid on ülekoormatud (pole kvoodi probleem), uus katse mõne sekundi pärast
+Translation: no answer from Google (Internet connection?)	Tõlge: Google ei vasta (internetiühendus?)
+Voice:	Hääl:
+No sound to translate in this page	Sellel lehel pole tõlkimiseks heli
+Paste	Kleebi
+Paste the free Google key first.	Kleebi esmalt Google'i tasuta võti.
+The speech received from the WebSDR is transcribed and translated by Google Gemini, free with a personal key (daily quota). The received audio is sent to Google while translating. A long press on SET starts or stops the translation. Good results on a strong, clean signal; on a weak signal, recognition makes mistakes.	WebSDR-ilt vastuvõetud kõne transkribeeritakse ja tõlgitakse Google Geminiga, tasuta isikliku võtmega (päevane kvoot). Vastuvõetud heli saadetakse tõlkimise ajal Google'ile. SET-i pikk vajutus käivitab või peatab tõlke. Hea tulemus tugeva ja puhta signaaliga; nõrga signaali korral tuvastus eksib.
+Translation: Google key refused (SET > Translation)	Tõlge: Google'i võti lükati tagasi (SET > Tõlge)
+Translation: no "{0}" voice in the phone (Settings > Language > Text-to-speech)	Tõlge: telefonis pole häält „{0}“ (Seaded > Keel > Kõnesüntees)
+Translation: phone speech synthesis unavailable	Tõlge: telefoni kõnesüntees pole saadaval

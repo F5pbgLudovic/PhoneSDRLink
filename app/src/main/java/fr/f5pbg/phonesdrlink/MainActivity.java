@@ -240,6 +240,7 @@ public class MainActivity extends Activity {
         stopService(new Intent(this, PlayService.class));
         if (focusReq != null) audio.abandonAudioFocusRequest(focusReq);
         if (mediaSession != null) { try { mediaSession.release(); } catch (Exception e) { } }
+        if (tr != null) { tr.stop(); tr = null; }
         decoderStop(false);
         if (isFinishing()) cleanTemp(true);
         if (web != null) { web.destroy(); }
@@ -285,6 +286,8 @@ public class MainActivity extends Activity {
         if (i.getBooleanExtra("openrec", false)) openRecordings();
         if (i.getLongExtra("bigfreq", 0) > 0) freq = i.getLongExtra("bigfreq", 0);   // essai : fixe la fréquence AFFICHÉE puis ouvre le grand affichage (--el bigfreq 14362500)
         if (i.getLongExtra("bigfreq", 0) > 0) { updateDisplays(); showBig(); }
+        String trt = i.getStringExtra("trtest");   // essai : --es trtest "texte" simule une traduction reçue (affichage + voix)
+        if (trt != null && tr != null) { trAdd(System.currentTimeMillis(), "en", "CQ CQ CQ this is G4ABC calling", trt); if (st.trSpeak) tr.say(trt); }
         String code = i.getStringExtra("js");
         if (code != null) web.evaluateJavascript("(function(){try{Promise.resolve((0, eval)(" + org.json.JSONObject.quote(code) + ")).then(function(v){PhoneSdr.post(\"dbg|\"+(typeof v===\"string\"?v:JSON.stringify(v)))},function(e){PhoneSdr.post(\"dbg|ERR \"+e)})}catch(e){PhoneSdr.post(\"dbg|ERR \"+e)}})()", null);
     }
@@ -313,6 +316,7 @@ public class MainActivity extends Activity {
         btnWeb.setTypeface(Typeface.DEFAULT_BOLD);
         btnSet = Ui.button(this, "SET", new View.OnClickListener() { public void onClick(View v) { if (blocked()) return; if (decMode != 0 && !radeAuto) DlgDecoder.show(MainActivity.this); else DlgSettings.show(MainActivity.this); } });
         btnSet.setTypeface(Typeface.DEFAULT_BOLD);
+        btnSet.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (!blocked()) trToggle(); return true; } });   // appui long : traduction marche / arrêt
         btnMute = Ui.button(this, Lang.T("Muet", "Mute"), new View.OnClickListener() {
             public void onClick(View v) { muted = !muted; applyVolume(); updateButtons(); }
         });
@@ -756,6 +760,7 @@ public class MainActivity extends Activity {
         Ui.paint(btnLock, locked, Ui.danger());
         btnRec.setText(recording ? "■ " + recTime() : "● REC");
         Ui.paint(btnRec, recording, Ui.danger());
+        Ui.paint(btnSet, tr != null, trQuota ? 0xFFC86400 : Ui.on());   // vert : traduction en marche (orange : quota du jour épuisé)
         boolean listen = voiceListening();
         btnScan.setText(scanning ? "■ Scan" : "▶ Scan");
         Ui.paint(btnScan, scanning || listen, scanning ? Ui.danger() : Ui.on());   // vert : scan en pause, micro encore à l'écoute
@@ -1141,7 +1146,7 @@ public class MainActivity extends Activity {
     }
 
     void applyVolume() {
-        boolean m = muted || callMute || focusMute || (isRade(decMode) && radeVoice);
+        boolean m = muted || callMute || focusMute || (isRade(decMode) && radeVoice) || (trSpeaking && st.trDuck);
         js("if(window.__sdrlink)__sdrlink.setVolume(" + (m ? 0 : 1) + ");");
         if (rade != null) rade.setMuted(muted || callMute || focusMute);   // la parole FreeDV passe par une AudioTrack : Muet doit aussi la couper
     }
@@ -1391,6 +1396,7 @@ public class MainActivity extends Activity {
         if (msg.startsWith("nr|")) { DiagLog.add("DNR branché : " + msg.substring(3)); return; }
         if (msg.startsWith("rec|")) { onRecMessage(msg.split("\\|", -1)); return; }
         if (msg.startsWith("dec|")) { onDecMessage(msg); return; }
+        if (msg.startsWith("tr|")) { onTrMessage(msg); return; }
         if (msg.startsWith("zv|")) { try { onOwnZoom(Integer.parseInt(msg.substring(3).trim())); } catch (NumberFormatException e) { } return; }
         if (msg.startsWith("dbg|")) { android.util.Log.i("PSDR", "js=" + msg.substring(4)); return; }
         String[] p = msg.split("\\|", -1);
@@ -1406,6 +1412,7 @@ public class MainActivity extends Activity {
         sdrF = f;
         if (first && recResume) h.postDelayed(recResumeRun, 1500);
         if (first && decMode != 0) h.postDelayed(decStartRun, 1500);   // le décodeur reprend sur la nouvelle page
+        if (first && tr != null) h.postDelayed(trStartRun, 1500);   // la traduction reprend sur la nouvelle page
         if (first) applySdrVolume();
         if (first) { applyAudio(); h.postDelayed(new Runnable() { public void run() { maxPageVolume(); } }, 2500); ownStart(); }
         String fam = family(m);
@@ -2714,6 +2721,8 @@ public class MainActivity extends Activity {
                 public void onVoice(boolean on) { radeVoice = on; applyVolume(); js("if(window.__sdrlink)__sdrlink.recVoice(" + on + ");"); }
                 // Parole décodée (16 kHz, 16 bits) : copiée dans le REC à la place du son du WebSDR (qui n'est alors que la modulation numérique)
                 public void onPcm(short[] pcm, int n) {
+                    Translator tt = tr;
+                    if (tt != null) { byte[] tb = new byte[n * 2]; for (int i = 0; i < n; i++) { tb[2 * i] = (byte) pcm[i]; tb[2 * i + 1] = (byte) (pcm[i] >> 8); } tt.feed(tb, tb.length); }   // traduction de la parole FreeDV décodée
                     if (!recording) return;
                     byte[] b = new byte[n * 2];
                     for (int i = 0; i < n; i++) { b[2 * i] = (byte) pcm[i]; b[2 * i + 1] = (byte) (pcm[i] >> 8); }
@@ -2784,6 +2793,172 @@ public class MainActivity extends Activity {
         sstvShow();
         if (DlgDecoder.onState != null) DlgDecoder.onState.run();
         if (tvFreq != null) tvFreq.postInvalidate();   // nom du mode actif dans la case de la fréquence
+    }
+
+    // ------------------------------------------------------------------ traduction de la parole (1.36, comme SDRLink 1.62)
+    // Appui long sur SET : marche / arrêt. Réglages : SET › Traduction (DlgTranslate). Le son brut de la page part en phrases chez Google
+    // Gemini (Translator) ; texte entendu et traduction s'affichent en haut de la page, la traduction peut être lue par la voix du téléphone.
+    Translator tr;
+    LinearLayout trBox;
+    TextView trState, trText;
+    boolean trSpeaking, trBusy, trQuota;
+    String trProblem;
+    int trTries;
+    final android.text.SpannableStringBuilder trLog = new android.text.SpannableStringBuilder();
+
+    void trBuild() {
+        trBox = new LinearLayout(this);
+        trBox.setOrientation(LinearLayout.VERTICAL);
+        trBox.setBackgroundColor(0xC8000000);
+        trBox.setVisibility(View.GONE);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        trState = new TextView(this);
+        trState.setTextSize(11);
+        trState.setTextColor(0xFFB0BEC5);
+        trState.setPadding(Ui.dp(this, 6), Ui.dp(this, 2), 0, Ui.dp(this, 2));
+        TextView set = new TextView(this);
+        set.setText("⚙");
+        TextView close = new TextView(this);
+        close.setText("✕");
+        for (TextView t : new TextView[] { set, close }) { t.setTextSize(18); t.setTextColor(0xFFFFFFFF); t.setPadding(Ui.dp(this, 12), Ui.dp(this, 2), Ui.dp(this, 12), Ui.dp(this, 2)); }
+        set.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (!blocked()) DlgTranslate.show(MainActivity.this); } });
+        close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { trStop(true); } });
+        top.addView(trState, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        top.addView(set);
+        top.addView(close);
+        trText = new TextView(this);
+        trText.setTextSize(14);
+        trText.setTextColor(0xFFFFFFFF);
+        trText.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), Ui.dp(this, 4));
+        trText.setMaxHeight(getResources().getDisplayMetrics().heightPixels / 4);
+        trText.setMovementMethod(new android.text.method.ScrollingMovementMethod());
+        trText.setVisibility(View.GONE);
+        trBox.addView(top);
+        trBox.addView(trText);
+    }
+
+    void placeTrBox() {
+        if (trBox == null || webFrame == null) return;
+        if (trBox.getParent() != null) ((ViewGroup) trBox.getParent()).removeView(trBox);
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        p.setMargins(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), 0);
+        webFrame.addView(trBox, p);
+    }
+
+    String trTarget() { return st.trTarget.length() > 0 ? st.trTarget : Lang.code(); }
+
+    void trToggle() {
+        if (tr != null) { trStop(true); return; }
+        trApply(true);
+    }
+
+    // Démarre (ou relance avec les réglages du moment) la traduction si on == true, l'arrête sinon.
+    void trApply(boolean on) {
+        if (!on) { if (tr != null) trStop(true); return; }
+        String key = Translator.loadKey(this);
+        if (key.isEmpty()) { Ui.toast(this, Lang.T("Collez d'abord la clé Google gratuite.", "Paste the free Google key first.")); DlgTranslate.show(this); return; }
+        if (tr != null) trStop(false);
+        trStart(key);
+    }
+
+    void trStart(String key) {
+        if (trBox == null) { trBuild(); placeTrBox(); }
+        trProblem = null; trBusy = false; trQuota = false; trSpeaking = false; trTries = 0;
+        tr = new Translator(this, key, st.trModel, trTarget(), st.trSpeak, st.trVoice, st.trRate, new Translator.Listener() {
+            public void onResult(long when, String lang, String orig, String t) { trAdd(when, lang, orig, t); }
+            public void onProblem(String msg) { trProblem = msg; if (msg != null) status(msg); trShowState(); }
+            public void onBusy(boolean b) { trBusy = b; trShowState(); }
+            public void onDayQuota(boolean on) { trQuota = on; trShowState(); updateButtons(); }
+            public void onSpeaking(boolean on) { trSpeaking = on; applyVolume(); }
+        });
+        DiagLog.add("Traduction : en marche (vers " + Translator.englishName(trTarget()) + ")");
+        trBox.setVisibility(View.VISIBLE);
+        trShowState();
+        trStartJs();
+        status(Lang.F("Traduction en marche (vers : {0})", "Translation on (into: {0})", Lang.NAMES[Translator.indexOf(trTarget())]));
+        updateButtons();
+    }
+
+    void trStop(boolean message) {
+        Translator t = tr;
+        if (t == null) return;
+        tr = null;
+        t.stop();
+        h.removeCallbacks(trStartRun);
+        if (web != null) js("if(window.__sdrlink&&__sdrlink.trStop)__sdrlink.trStop();");
+        trSpeaking = false;
+        if (trBox != null) trBox.setVisibility(View.GONE);
+        applyVolume();
+        DiagLog.add("Traduction : arrêtée");
+        if (message) status(Lang.T("Traduction arrêtée", "Translation off"));
+        updateButtons();
+    }
+
+    void trClear() {
+        trLog.clear();
+        if (trText != null) { trText.setText(""); trText.setVisibility(View.GONE); }
+    }
+
+    void trShowState() {
+        if (trState == null) return;
+        String s = trProblem != null ? trProblem : trBusy ? Lang.T("traduction…", "translating…") : Lang.T("à l'écoute…", "listening…");
+        trState.setText("🌐 " + s);
+        trState.setTextColor(trProblem != null || trQuota ? 0xFFFFB74D : 0xFFB0BEC5);
+    }
+
+    void trAdd(long when, String lang, String orig, String t) {
+        android.text.SpannableStringBuilder sb = trLog;
+        int a = sb.length();
+        sb.append(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(new java.util.Date(when))).append(lang.isEmpty() ? "  " : "  [" + lang.toUpperCase(java.util.Locale.US) + "]  ");
+        sb.setSpan(new android.text.style.ForegroundColorSpan(0xFF90A4AE), a, sb.length(), 0);
+        int b = sb.length();
+        sb.append(orig).append('\n');
+        if (t.length() > 0) {
+            sb.setSpan(new android.text.style.ForegroundColorSpan(0xFF90A4AE), b, sb.length(), 0);
+            sb.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), b, sb.length(), 0);
+            int c = sb.length();
+            sb.append(t).append('\n');
+            sb.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), c, sb.length(), 0);
+        } else sb.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), b, sb.length(), 0);
+        if (sb.length() > 6000) {
+            sb.delete(0, sb.length() - 4000);
+            int nl = sb.toString().indexOf('\n');
+            if (nl >= 0) sb.delete(0, nl + 1);
+        }
+        trText.setVisibility(View.VISIBLE);
+        trText.setText(sb);
+        trText.post(new Runnable() {
+            public void run() {
+                android.text.Layout l = trText.getLayout();
+                if (l != null) trText.scrollTo(0, Math.max(0, l.getHeight() - (trText.getHeight() - trText.getCompoundPaddingTop() - trText.getCompoundPaddingBottom())));
+            }
+        });
+    }
+
+    void trStartJs() {
+        if (tr == null || web == null) return;
+        web.evaluateJavascript("(function(){try{__sdrlink.trStart()}catch(e){PhoneSdr.post(\"tr|err|\"+e)}})()", null);
+    }
+
+    final Runnable trStartRun = new Runnable() { public void run() { trStartJs(); } };
+
+    void onTrMessage(String msg) {
+        Translator t = tr;
+        if (t == null) return;
+        if (msg.startsWith("tr|d|")) {
+            if (isRade(decMode)) return;   // FreeDV : c'est la parole décodée qui est traduite (RadeEngine.onPcm), pas la modulation numérique
+            try {
+                byte[] b = android.util.Base64.decode(msg.substring(5), android.util.Base64.NO_WRAP);
+                t.feed(b, b.length);
+            } catch (Exception e) { }
+            return;
+        }
+        if (msg.startsWith("tr|ok")) { trTries = 0; return; }
+        if (msg.startsWith("tr|err")) {   // le son de la page n'est pas encore démarré : on réessaie
+            if (++trTries < 20) h.postDelayed(trStartRun, 2000);
+            else { trStop(false); status(Lang.T("Pas de son à traduire dans cette page", "No sound to translate in this page")); }
+        }
     }
 
     void decStartJs() {
