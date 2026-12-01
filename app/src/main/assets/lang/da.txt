@@ -869,3 +869,12 @@ off	fra
 Received signal: {0}	Modtaget signal: {0}
 Received signal: no sound measured	Modtaget signal: ingen lyd målt
 The current mode is not FM: the squelch only works in FM.	Den aktuelle mode er ikke FM: squelch virker kun i FM.
+Level limiter	Niveaubegrænser
+Threshold: {0} dB	Tærskel: {0} dB
+Release time	Tilbagegangstid
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Holder lydtoppe under tærsklen uden at ændre niveauet for svage signaler. Nyttigt når et stærkt signal afbryder eller hakker lyden i et Bluetooth-headset. Jo lavere tærskel (-20 dB), jo stærkere begrænsning; -10 dB er en god start. Lang tilbagegang lyder blødere, kort følger tale bedre.
+Open Sony Headphones Connect	Åbn Sony Headphones Connect
+Phone Bluetooth settings	Telefonens Bluetooth-indstillinger
+Phone sound effects	Telefonens lydeffekter
+Sony Headphones Connect is not installed	Sony Headphones Connect er ikke installeret
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Disse indstillinger kan ikke ændres fra PhoneSDRLink (headsettet accepterer kun Sonys app): knapperne ovenfor åbner dem direkte. Hvis lyden afbrydes ved stærke signaler, prøv i Headphones Connect: System › Forbindelseskvalitet = stabil forbindelse; Lyd › DSEE Extreme = Fra; Multipoint = Fra, hvis en pc eller anden enhed er parret; Adaptive Sound Control og Speak-to-Chat = Fra. På telefonen: Lydeffekter (Dolby / Dirac) = Fra. Niveaubegrænseren i SET kan også hjælpe.

@@ -113,6 +113,7 @@
         if (L.watchOn) watch(ctx);
         if (L.snrOn) snrNode(ctx);
         if (L.fmSqOn) sqNode(ctx);
+        if (L.limOn) lim(ctx);
       }
       return ctx.__sdrlinkIn;
     };
@@ -640,6 +641,48 @@
       if (m >= L.sqLevel) { sqLow = 0; if (L.sqShut) { L.sqShut = false; applyGain(); } }
       else if (m < L.sqLevel - 10) { if (!sqLow) sqLow = now; if (now - sqLow >= 300 && !L.sqShut) { L.sqShut = true; applyGain(); } }
     }, 60);
+    // Limiteur de niveau (1.38) : entre le gain (volume, muet) et la sortie. Un compresseur très raide (rapport 20:1, genou nul)
+    // ramène les pointes sous le seuil au lieu de laisser le casque Bluetooth ou le traitement du téléphone les écrêter (coupures
+    // sur les signaux forts). Le gain de rattrapage automatique du compresseur est annulé : le son faible ne change pas de niveau.
+    L.limOn = false; L.limThr = -10; L.limRel = 200;
+    var limSet = function (ctx) {
+      var l = ctx.__sdrlinkLim;
+      if (!l) return;
+      var thr = Math.max(-40, Math.min(-1, L.limThr));
+      l.c.threshold.value = thr;
+      l.c.knee.value = 0;
+      l.c.ratio.value = 20;
+      l.c.attack.value = 0.002;
+      l.c.release.value = Math.max(0.02, Math.min(2, L.limRel / 1000));
+      // gain de rattrapage du compresseur : (1 / gain pleine échelle) puissance 0,6 ; on applique son inverse
+      var full = Math.pow(10, (thr + (0 - thr) / 20) / 20);
+      l.k.gain.value = Math.pow(full, 0.6);
+    };
+    var lim = function (ctx) {
+      var g = ctx.__sdrlinkOut;
+      if (!g || !ctx.createDynamicsCompressor || ctx.__sdrlinkLim) return;
+      var l = ctx.__sdrlinkLim = { c: ctx.createDynamicsCompressor(), k: ctx.createGain() };
+      limSet(ctx);
+      try { origDisconnect.call(g); } catch (e) { }
+      origConnect.call(g, l.c);
+      origConnect.call(l.c, l.k);
+      origConnect.call(l.k, ctx.destination);
+    };
+    var unlim = function (ctx) {
+      var l = ctx.__sdrlinkLim, g = ctx.__sdrlinkOut;
+      if (!l) return;
+      ctx.__sdrlinkLim = null;
+      try { origDisconnect.call(g); origDisconnect.call(l.c); origDisconnect.call(l.k); } catch (e) { }
+      origConnect.call(g, ctx.destination);
+    };
+    L.setLimiter = function (on, thr, rel) {
+      L.limOn = !!on; L.limThr = thr | 0; L.limRel = rel | 0;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i];
+        if (L.limOn) { if (c.__sdrlinkLim) limSet(c); else lim(c); } else unlim(c);
+      }
+    };
+
     // Réveil de l'écran : les contextes audio suspendus repartent, et pendant 'secs' secondes on écoute si le son revient.
     L.wake = function (secs) {
       L.wakeUntil = Date.now() + (secs || 8) * 1000;

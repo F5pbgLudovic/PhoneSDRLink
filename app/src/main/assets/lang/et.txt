@@ -869,3 +869,12 @@ off	väljas
 Received signal: {0}	Vastuvõetud signaal: {0}
 Received signal: no sound measured	Vastuvõetud signaal: heli ei mõõdetud
 The current mode is not FM: the squelch only works in FM.	Praegune režiim ei ole FM: squelch toimib ainult FM-is.
+Level limiter	Taseme piiraja
+Threshold: {0} dB	Lävi: {0} dB
+Release time	Taastumisaeg
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Hoiab heli tipud läve all, muutmata nõrkade signaalide taset. Kasulik, kui tugev signaal katkestab või lõikab heli Bluetooth-kõrvaklappides. Mida madalam lävi (-20 dB), seda tugevam piiramine; -10 dB on hea algus. Pikk taastumine kõlab pehmemalt, lühike järgib kõnet paremini.
+Open Sony Headphones Connect	Ava Sony Headphones Connect
+Phone Bluetooth settings	Telefoni Bluetoothi seaded
+Phone sound effects	Telefoni heliefektid
+Sony Headphones Connect is not installed	Sony Headphones Connect pole paigaldatud
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Neid seadeid ei saa PhoneSDRLinkist muuta (kõrvaklapid võtavad vastu ainult Sony rakendust): ülaltoodud nupud avavad need otse. Kui heli katkeb tugevatel signaalidel, proovige Headphones Connectis: Süsteem › Ühenduse kvaliteet = stabiilne ühendus; Heli › DSEE Extreme = Väljas; Multipoint = Väljas, kui arvuti või muu seade on seotud; Adaptive Sound Control ja Speak-to-Chat = Väljas. Telefonis: heliefektid (Dolby / Dirac) = Väljas. Aidata võib ka SET-i taseme piiraja.

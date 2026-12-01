@@ -869,3 +869,12 @@ off	off
 Received signal: {0}	Segnale ricevuto: {0}
 Received signal: no sound measured	Segnale ricevuto: nessun suono misurato
 The current mode is not FM: the squelch only works in FM.	La modalità attuale non è FM: lo squelch funziona solo in FM.
+Level limiter	Limitatore di livello
+Threshold: {0} dB	Soglia: {0} dB
+Release time	Tempo di rilascio
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Mantiene i picchi del suono sotto la soglia senza cambiare il livello dei segnali deboli. Utile quando un segnale forte interrompe o spezza il suono su una cuffia Bluetooth. Più la soglia è bassa (-20 dB), più forte è la limitazione; -10 dB è un buon inizio. Un rilascio lungo suona più morbido, uno breve segue meglio il parlato.
+Open Sony Headphones Connect	Apri Sony Headphones Connect
+Phone Bluetooth settings	Impostazioni Bluetooth del telefono
+Phone sound effects	Effetti audio del telefono
+Sony Headphones Connect is not installed	Sony Headphones Connect non è installata
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Queste impostazioni non si possono cambiare da PhoneSDRLink (la cuffia accetta solo l'app Sony): i pulsanti qui sopra le aprono direttamente. Se l'audio si interrompe con segnali forti, provi in Headphones Connect: Sistema › Qualità della connessione = connessione stabile; Suono › DSEE Extreme = Disattivato; Multipoint = Disattivato se è associato un PC o un altro dispositivo; Adaptive Sound Control e Speak-to-Chat = Disattivati. Sul telefono: effetti audio (Dolby / Dirac) = Disattivati. Può aiutare anche il limitatore di livello in SET.

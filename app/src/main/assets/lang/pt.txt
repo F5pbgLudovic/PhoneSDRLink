@@ -869,3 +869,12 @@ off	desl.
 Received signal: {0}	Sinal recebido: {0}
 Received signal: no sound measured	Sinal recebido: nenhum som medido
 The current mode is not FM: the squelch only works in FM.	O modo atual não é FM: o squelch só funciona em FM.
+Level limiter	Limitador de nível
+Threshold: {0} dB	Limiar: {0} dB
+Release time	Tempo de recuperação
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Mantém os picos de som abaixo do limiar sem alterar o nível dos sinais fracos. Útil quando um sinal forte corta ou entrecorta o som num auricular Bluetooth. Quanto mais baixo o limiar (-20 dB), mais forte a limitação; -10 dB é um bom começo. Uma recuperação longa soa mais suave, uma curta segue melhor a voz.
+Open Sony Headphones Connect	Abrir Sony Headphones Connect
+Phone Bluetooth settings	Definições Bluetooth do telefone
+Phone sound effects	Efeitos sonoros do telefone
+Sony Headphones Connect is not installed	Sony Headphones Connect não está instalada
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Estas definições não podem ser alteradas a partir do PhoneSDRLink (o auscultador só aceita a aplicação da Sony): os botões acima abrem-nas diretamente. Se o som corta com sinais fortes, experimente no Headphones Connect: Sistema › Qualidade da ligação = ligação estável; Som › DSEE Extreme = Desativado; Multiponto = Desativado se um PC ou outro dispositivo estiver emparelhado; Adaptive Sound Control e Speak-to-Chat = Desativados. No telefone: efeitos sonoros (Dolby / Dirac) = Desativados. O limitador de nível em SET também pode ajudar.

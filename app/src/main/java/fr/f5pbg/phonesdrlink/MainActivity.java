@@ -1195,6 +1195,7 @@ public class MainActivity extends Activity {
     void applyAudio() {
         applyVolume();
         applySquelch(false);
+        js("if(window.__sdrlink&&__sdrlink.setLimiter)__sdrlink.setLimiter(" + st.limOn + "," + st.limThr + "," + st.limRel + ");");
         notchSent = notchNow();
         js("if(window.__sdrlink)__sdrlink.setWatch(" + st.autoReload + ");");
         js("if(window.__sdrlink)__sdrlink.setEco(" + st.eco + ");");

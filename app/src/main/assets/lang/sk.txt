@@ -869,3 +869,12 @@ off	vyp.
 Received signal: {0}	Prijímaný signál: {0}
 Received signal: no sound measured	Prijímaný signál: nenameraný žiadny zvuk
 The current mode is not FM: the squelch only works in FM.	Aktuálny režim nie je FM: squelch funguje len vo FM.
+Level limiter	Obmedzovač úrovne
+Threshold: {0} dB	Prah: {0} dB
+Release time	Doba návratu
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Drží špičky zvuku pod prahom bez zmeny úrovne slabých signálov. Užitočné, keď silný signál prerušuje alebo trhá zvuk v bluetooth slúchadlách. Čím nižší prah (-20 dB), tým silnejšie obmedzenie; -10 dB je dobrý začiatok. Dlhý návrat znie jemnejšie, krátky lepšie sleduje reč.
+Open Sony Headphones Connect	Otvoriť Sony Headphones Connect
+Phone Bluetooth settings	Nastavenia Bluetooth telefónu
+Phone sound effects	Zvukové efekty telefónu
+Sony Headphones Connect is not installed	Sony Headphones Connect nie je nainštalovaná
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Tieto nastavenia nemožno meniť z PhoneSDRLink (slúchadlá prijímajú iba aplikáciu Sony): tlačidlá vyššie ich otvoria priamo. Ak sa zvuk pri silných signáloch prerušuje, skúste v Headphones Connect: Systém › Kvalita pripojenia = stabilné pripojenie; Zvuk › DSEE Extreme = vypnuté; Multipoint = vypnuté, ak je spárovaný počítač alebo iné zariadenie; Adaptive Sound Control a Speak-to-Chat = vypnuté. V telefóne: zvukové efekty (Dolby / Dirac) = vypnuté. Pomôcť môže aj obmedzovač úrovne v SET.

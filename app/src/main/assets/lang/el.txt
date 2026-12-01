@@ -869,3 +869,12 @@ off	ανενεργό
 Received signal: {0}	Λαμβανόμενο σήμα: {0}
 Received signal: no sound measured	Λαμβανόμενο σήμα: δεν μετρήθηκε ήχος
 The current mode is not FM: the squelch only works in FM.	Η τρέχουσα λειτουργία δεν είναι FM: το squelch λειτουργεί μόνο στο FM.
+Level limiter	Περιοριστής στάθμης
+Threshold: {0} dB	Κατώφλι: {0} dB
+Release time	Χρόνος επαναφοράς
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Κρατά τις κορυφές του ήχου κάτω από το κατώφλι χωρίς να αλλάζει τη στάθμη των αδύναμων σημάτων. Χρήσιμο όταν ένα ισχυρό σήμα κόβει ή τεμαχίζει τον ήχο σε ακουστικά Bluetooth. Όσο χαμηλότερο το κατώφλι (-20 dB), τόσο ισχυρότερος ο περιορισμός· τα -10 dB είναι καλή αρχή. Ο μακρύς χρόνος ακούγεται πιο απαλός, ο σύντομος ακολουθεί καλύτερα την ομιλία.
+Open Sony Headphones Connect	Άνοιγμα Sony Headphones Connect
+Phone Bluetooth settings	Ρυθμίσεις Bluetooth του τηλεφώνου
+Phone sound effects	Ηχητικά εφέ του τηλεφώνου
+Sony Headphones Connect is not installed	Το Sony Headphones Connect δεν είναι εγκατεστημένο
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Αυτές οι ρυθμίσεις δεν αλλάζουν από το PhoneSDRLink (τα ακουστικά δέχονται μόνο την εφαρμογή της Sony): τα κουμπιά παραπάνω τις ανοίγουν απευθείας. Αν ο ήχος κόβεται σε ισχυρά σήματα, δοκιμάστε στο Headphones Connect: Σύστημα › Ποιότητα σύνδεσης = σταθερή σύνδεση· Ήχος › DSEE Extreme = Off· Multipoint = Off αν υπάρχει συζευγμένος υπολογιστής ή άλλη συσκευή· Adaptive Sound Control και Speak-to-Chat = Off. Στο τηλέφωνο: ηχητικά εφέ (Dolby / Dirac) = Off. Μπορεί να βοηθήσει και ο περιορισμός στάθμης στο SET.

@@ -869,3 +869,12 @@ off	wył.
 Received signal: {0}	Odbierany sygnał: {0}
 Received signal: no sound measured	Odbierany sygnał: nie zmierzono dźwięku
 The current mode is not FM: the squelch only works in FM.	Bieżący tryb nie jest FM: squelch działa tylko w FM.
+Level limiter	Ogranicznik poziomu
+Threshold: {0} dB	Próg: {0} dB
+Release time	Czas powrotu
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Utrzymuje szczyty dźwięku poniżej progu bez zmiany poziomu słabych sygnałów. Przydatne, gdy silny sygnał przerywa lub szarpie dźwięk w słuchawkach Bluetooth. Im niższy próg (-20 dB), tym silniejsze ograniczenie; -10 dB to dobry początek. Długi powrót brzmi łagodniej, krótki lepiej podąża za mową.
+Open Sony Headphones Connect	Otwórz Sony Headphones Connect
+Phone Bluetooth settings	Ustawienia Bluetooth telefonu
+Phone sound effects	Efekty dźwiękowe telefonu
+Sony Headphones Connect is not installed	Sony Headphones Connect nie jest zainstalowana
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Tych ustawień nie można zmienić z PhoneSDRLink (słuchawki przyjmują tylko aplikację Sony): przyciski powyżej otwierają je bezpośrednio. Jeśli dźwięk się urywa przy silnych sygnałach, spróbuj w Headphones Connect: System › Jakość połączenia = stabilne połączenie; Dźwięk › DSEE Extreme = Wył.; Multipoint = Wył., jeśli sparowany jest komputer lub inne urządzenie; Adaptive Sound Control i Speak-to-Chat = Wył. W telefonie: efekty dźwiękowe (Dolby / Dirac) = Wył. Pomóc może też ogranicznik poziomu w SET.

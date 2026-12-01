@@ -239,6 +239,8 @@ final class Store {
     String trModel = "", trTarget = "", trVoice = "";   // Traduction (1.36) : modèle Gemini, langue visée (vide = langue de l interface), voix du téléphone
     boolean trSpeak = true, trDuck = true;
     int trRate;                       // vitesse de la voix -10 à 10
+    boolean limOn;                    // limiteur de niveau (1.38)
+    int limThr = -10, limRel = 200;   // seuil en dB (-30 à -2), retour en ms
     int fmSq;                         // squelch FM : 0 = sans, 1 à 100 = seuil
     int bufMs;                        // mémoire tampon audio supplémentaire (ms), 0 = réglage d origine
     boolean zoomPosSet;
@@ -379,7 +381,7 @@ final class Store {
     }
 
     void defaultsConfig() {
-        fxRx = ""; notchAlgo = 0; notchLvs = new int[] { 1, 5, 5 }; dnrAlgo = 0; dnrLvs = new int[] { 1, 3, 5, 5 }; autoReload = false; reloadSec = 30; eco = true; volPerSdr = true; trModel = ""; trTarget = ""; trVoice = ""; trSpeak = true; trDuck = true; trRate = 0; fmSq = 0; voiceCmd = false; digAuto = false; barBottom = false; zoomLeft = false; zoomPos = 0; bufMs = 0; iaruRegion = 1; headsetStop = false; colBtnBg = colBtnTx = colFreqTx = colFreqBg = colBarFg = colBarBg = colBg = colFt8A = colFt8B = colDec = colDecBtn = colOn = colDanger = 0; decOverlay = true; freedvAuto = false; cwDefaults(); rttyDefaults(); pskDefaults(); oliDefaults(); hellDefaults(); sstvSave = true; sstvSens = 5; sstvLoss = 4; js8Speed = 1; decHi = ""; ringMs = 450; ringSpeed = 100;
+        fxRx = ""; notchAlgo = 0; notchLvs = new int[] { 1, 5, 5 }; dnrAlgo = 0; dnrLvs = new int[] { 1, 3, 5, 5 }; autoReload = false; reloadSec = 30; eco = true; volPerSdr = true; trModel = ""; trTarget = ""; trVoice = ""; trSpeak = true; trDuck = true; trRate = 0; fmSq = 0; limOn = false; limThr = -10; limRel = 200; voiceCmd = false; digAuto = false; barBottom = false; zoomLeft = false; zoomPos = 0; bufMs = 0; iaruRegion = 1; headsetStop = false; colBtnBg = colBtnTx = colFreqTx = colFreqBg = colBarFg = colBarBg = colBg = colFt8A = colFt8B = colDec = colDecBtn = colOn = colDanger = 0; decOverlay = true; freedvAuto = false; cwDefaults(); rttyDefaults(); pskDefaults(); oliDefaults(); hellDefaults(); sstvSave = true; sstvSens = 5; sstvLoss = 4; js8Speed = 1; decHi = ""; ringMs = 450; ringSpeed = 100;
         dark = true; autoNotch = false; autoDnr = false; keepScreen = false; spectrumZoom = true; checkUpdates = true; callsign = "PhoneSDRLink";
         lastUrl = "http://websdr.ewi.utwente.nl:8901/"; freqHz = 7100000L; mode = "LSB"; defaultsModes();
     }
@@ -488,6 +490,9 @@ final class Store {
                 else if (k.equals("PhoneTrSpeak")) trSpeak = !v.trim().equals("0");
                 else if (k.equals("PhoneTrDuck")) trDuck = !v.trim().equals("0");
                 else if (k.equals("PhoneTrRate")) trRate = Math.max(-10, Math.min(10, toInt(v, 0)));
+                else if (k.equals("PhoneLimOn")) limOn = v.trim().equals("1");
+                else if (k.equals("PhoneLimThr")) limThr = Math.max(-30, Math.min(-2, toInt(v, -10)));
+                else if (k.equals("PhoneLimRel")) limRel = Math.max(50, Math.min(1000, toInt(v, 200)));
                 else if (k.equals("PhoneFmSq")) fmSq = Math.max(0, Math.min(100, toInt(v, 0)));
                 else if (k.equals("PhonePskAuto")) pskAuto = !v.trim().equals("0");
                 else if (k.equals("PhonePskAfc")) pskAfc = !v.trim().equals("0");
@@ -632,7 +637,7 @@ final class Store {
         Store t = new Store();
         t.favorites.clear();
         t.parse(text, cats & ~IMP_CONFIG | (cats & IMP_CONFIG));
-        if ((cats & IMP_CONFIG) != 0) { language = t.language.isEmpty() ? language : t.language; dark = t.dark; autoNotch = t.autoNotch; autoDnr = t.autoDnr; fxRx = t.fxRx; notchAlgo = t.notchAlgo; notchLvs = t.notchLvs.clone(); dnrAlgo = t.dnrAlgo; dnrLvs = t.dnrLvs.clone(); autoReload = t.autoReload; reloadSec = t.reloadSec; volPerSdr = t.volPerSdr; voiceCmd = t.voiceCmd; trModel = t.trModel; trTarget = t.trTarget; trVoice = t.trVoice; trSpeak = t.trSpeak; trDuck = t.trDuck; trRate = t.trRate; fmSq = t.fmSq; barBottom = t.barBottom; zoomLeft = t.zoomLeft; zoomPos = t.zoomPos; bufMs = t.bufMs; iaruRegion = t.iaruRegion; headsetStop = t.headsetStop; colBtnBg = t.colBtnBg; colBtnTx = t.colBtnTx; colFreqTx = t.colFreqTx; colFreqBg = t.colFreqBg; colBarFg = t.colBarFg; colBarBg = t.colBarBg; colBg = t.colBg; colFt8A = t.colFt8A; colFt8B = t.colFt8B; colDec = t.colDec; colDecBtn = t.colDecBtn; colOn = t.colOn; colDanger = t.colDanger; decOverlay = t.decOverlay; cwAutoTone = t.cwAutoTone; cwAutoSpeed = t.cwAutoSpeed; cwTone = t.cwTone; cwBw = t.cwBw; cwWpm = t.cwWpm; cwThr = t.cwThr; cwChar = t.cwChar; cwWord = t.cwWord; cwSq = t.cwSq; cwAgc = t.cwAgc; cwAfc = t.cwAfc; cwAutoBw = t.cwAutoBw; rttyBaud = t.rttyBaud; rttyShift = t.rttyShift; rttyPol = t.rttyPol; rttySq = t.rttySq; rttyFreq = t.rttyFreq; rttyUos = t.rttyUos; rttyAfc = t.rttyAfc; freedvAuto = t.freedvAuto; pskAuto = t.pskAuto; pskAfc = t.pskAfc; pskFreq = t.pskFreq; pskBaud = t.pskBaud; pskSq = t.pskSq; sstvSave = t.sstvSave; sstvSens = t.sstvSens; sstvLoss = t.sstvLoss; js8Speed = t.js8Speed; oliTones = t.oliTones; oliBw = t.oliBw; conTones = t.conTones; conBw = t.conBw; oliAuto = t.oliAuto; oliFreq = t.oliFreq; oliMargin = t.oliMargin; oliInteg = t.oliInteg; oliThr = t.oliThr; oliRev = t.oliRev; hellVar = t.hellVar; hellAuto = t.hellAuto; hellFreq = t.hellFreq; hellSq = t.hellSq; hellInv = t.hellInv; faxLpm = t.faxLpm; faxInv = t.faxInv; faxTol = t.faxTol; faxAlign = t.faxAlign; faxTone = t.faxTone; decHi = t.decHi; ringMs = t.ringMs; ringSpeed = t.ringSpeed; callsign = t.callsign; checkUpdates = t.checkUpdates; }
+        if ((cats & IMP_CONFIG) != 0) { language = t.language.isEmpty() ? language : t.language; dark = t.dark; autoNotch = t.autoNotch; autoDnr = t.autoDnr; fxRx = t.fxRx; notchAlgo = t.notchAlgo; notchLvs = t.notchLvs.clone(); dnrAlgo = t.dnrAlgo; dnrLvs = t.dnrLvs.clone(); autoReload = t.autoReload; reloadSec = t.reloadSec; volPerSdr = t.volPerSdr; voiceCmd = t.voiceCmd; trModel = t.trModel; trTarget = t.trTarget; trVoice = t.trVoice; trSpeak = t.trSpeak; trDuck = t.trDuck; trRate = t.trRate; fmSq = t.fmSq; limOn = t.limOn; limThr = t.limThr; limRel = t.limRel; barBottom = t.barBottom; zoomLeft = t.zoomLeft; zoomPos = t.zoomPos; bufMs = t.bufMs; iaruRegion = t.iaruRegion; headsetStop = t.headsetStop; colBtnBg = t.colBtnBg; colBtnTx = t.colBtnTx; colFreqTx = t.colFreqTx; colFreqBg = t.colFreqBg; colBarFg = t.colBarFg; colBarBg = t.colBarBg; colBg = t.colBg; colFt8A = t.colFt8A; colFt8B = t.colFt8B; colDec = t.colDec; colDecBtn = t.colDecBtn; colOn = t.colOn; colDanger = t.colDanger; decOverlay = t.decOverlay; cwAutoTone = t.cwAutoTone; cwAutoSpeed = t.cwAutoSpeed; cwTone = t.cwTone; cwBw = t.cwBw; cwWpm = t.cwWpm; cwThr = t.cwThr; cwChar = t.cwChar; cwWord = t.cwWord; cwSq = t.cwSq; cwAgc = t.cwAgc; cwAfc = t.cwAfc; cwAutoBw = t.cwAutoBw; rttyBaud = t.rttyBaud; rttyShift = t.rttyShift; rttyPol = t.rttyPol; rttySq = t.rttySq; rttyFreq = t.rttyFreq; rttyUos = t.rttyUos; rttyAfc = t.rttyAfc; freedvAuto = t.freedvAuto; pskAuto = t.pskAuto; pskAfc = t.pskAfc; pskFreq = t.pskFreq; pskBaud = t.pskBaud; pskSq = t.pskSq; sstvSave = t.sstvSave; sstvSens = t.sstvSens; sstvLoss = t.sstvLoss; js8Speed = t.js8Speed; oliTones = t.oliTones; oliBw = t.oliBw; conTones = t.conTones; conBw = t.conBw; oliAuto = t.oliAuto; oliFreq = t.oliFreq; oliMargin = t.oliMargin; oliInteg = t.oliInteg; oliThr = t.oliThr; oliRev = t.oliRev; hellVar = t.hellVar; hellAuto = t.hellAuto; hellFreq = t.hellFreq; hellSq = t.hellSq; hellInv = t.hellInv; faxLpm = t.faxLpm; faxInv = t.faxInv; faxTol = t.faxTol; faxAlign = t.faxAlign; faxTone = t.faxTone; decHi = t.decHi; ringMs = t.ringMs; ringSpeed = t.ringSpeed; callsign = t.callsign; checkUpdates = t.checkUpdates; }
         if ((cats & IMP_WEBSDR) != 0) {
             for (int i = 0; i < Favorite.MAX_LISTS; i++) if (!t.favListNames[i].equals("Liste " + (i + 1)) && favListNames[i].equals("Liste " + (i + 1))) favListNames[i] = t.favListNames[i];
             for (Favorite f : t.favorites) {
@@ -721,6 +726,9 @@ final class Store {
         line(sb, "PhoneTrDuck", trDuck ? 1 : 0);
         line(sb, "PhoneTrRate", trRate);
         line(sb, "PhoneFmSq", fmSq);
+        line(sb, "PhoneLimOn", limOn ? 1 : 0);
+        line(sb, "PhoneLimThr", limThr);
+        line(sb, "PhoneLimRel", limRel);
         line(sb, "PhonePskAuto", pskAuto ? 1 : 0);
         line(sb, "PhonePskAfc", pskAfc ? 1 : 0);
         line(sb, "PhonePskFreq", pskFreq);

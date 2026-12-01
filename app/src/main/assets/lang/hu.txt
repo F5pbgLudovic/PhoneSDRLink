@@ -869,3 +869,12 @@ off	ki
 Received signal: {0}	Vett jel: {0}
 Received signal: no sound measured	Vett jel: nincs mért hang
 The current mode is not FM: the squelch only works in FM.	A jelenlegi mód nem FM: a squelch csak FM-ben működik.
+Level limiter	Szintkorlátozó
+Threshold: {0} dB	Küszöb: {0} dB
+Release time	Visszaállási idő
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	A hangcsúcsokat a küszöb alatt tartja, a gyenge jelek szintjének megváltoztatása nélkül. Hasznos, ha egy erős jel megszakítja vagy szaggatja a hangot Bluetooth fejhallgatón. Minél alacsonyabb a küszöb (-20 dB), annál erősebb a korlátozás; a -10 dB jó kiindulás. A hosszú visszaállás lágyabban szól, a rövid jobban követi a beszédet.
+Open Sony Headphones Connect	Sony Headphones Connect megnyitása
+Phone Bluetooth settings	A telefon Bluetooth-beállításai
+Phone sound effects	A telefon hangeffektusai
+Sony Headphones Connect is not installed	A Sony Headphones Connect nincs telepítve
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Ezek a beállítások nem módosíthatók a PhoneSDRLinkből (a fejhallgató csak a Sony alkalmazását fogadja el): a fenti gombok közvetlenül megnyitják őket. Ha erős jeleknél megszakad a hang, próbálja a Headphones Connectben: Rendszer › Kapcsolat minősége = stabil kapcsolat; Hang › DSEE Extreme = Ki; Multipoint = Ki, ha számítógép vagy más eszköz is párosítva van; Adaptive Sound Control és Speak-to-Chat = Ki. A telefonon: hangeffektusok (Dolby / Dirac) = Ki. A SET szintkorlátozója is segíthet.

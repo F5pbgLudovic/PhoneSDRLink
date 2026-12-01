@@ -869,3 +869,12 @@ off	изкл.
 Received signal: {0}	Приет сигнал: {0}
 Received signal: no sound measured	Приет сигнал: не се измерва звук
 The current mode is not FM: the squelch only works in FM.	Текущият режим не е FM: шумоподтискането работи само при FM.
+Level limiter	Ограничител на нивото
+Threshold: {0} dB	Праг: {0} dB
+Release time	Време на възстановяване
+Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.	Свежда пиковете на звука под прага, без да променя нивото на слабите сигнали. Полезно, когато силен сигнал къса или трепти звука в Bluetooth слушалки. Колкото по-нисък е прагът (-20 dB), толкова по-силно е ограничението; -10 dB е добро начало. Дългото възстановяване звучи по-меко, късото следва по-добре речта.
+Open Sony Headphones Connect	Отвори Sony Headphones Connect
+Phone Bluetooth settings	Bluetooth настройки на телефона
+Phone sound effects	Звукови ефекти на телефона
+Sony Headphones Connect is not installed	Sony Headphones Connect не е инсталирано
+These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Тези настройки не могат да се променят от PhoneSDRLink (слушалките приемат само приложението на Sony): бутоните горе ги отварят директно. Ако звукът прекъсва при силни сигнали, опитайте в Headphones Connect: Система › Качество на връзката = стабилна връзка; Звук › DSEE Extreme = изкл.; Multipoint = изкл., ако е свързан компютър или друго устройство; Adaptive Sound Control и Speak-to-Chat = изкл. На телефона: звукови ефекти (Dolby / Dirac) = изкл. Ограничителят на нивото в SET също може да помогне.

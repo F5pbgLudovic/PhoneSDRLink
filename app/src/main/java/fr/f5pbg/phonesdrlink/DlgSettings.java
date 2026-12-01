@@ -17,6 +17,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import java.io.File;
 import java.io.OutputStream;
@@ -94,6 +95,13 @@ final class DlgSettings {
             public void onClick(View v) { showBuffer(a, (Button) v); }   // SET reste ouvert dessous : le retour arrière y ramène
         });
         Ui.paint(bufB, st.bufMs > 0, Ui.on());
+        final Button limB = add(col, a, limLabel(st), new View.OnClickListener() {
+            public void onClick(View v) { showLimiter(a, (Button) v); }
+        });
+        Ui.paint(limB, st.limOn, Ui.on());
+        add(col, a, "Casque Sony WH-1000", new View.OnClickListener() {
+            public void onClick(View v) { showSony(a); }
+        });
         final Button headB = add(col, a, Lang.T("Casque / Molette", "Headset / Wheel"), new View.OnClickListener() {
             public void onClick(View v) { showHeadset(a, (Button) v); }
         });
@@ -217,6 +225,69 @@ final class DlgSettings {
             case 3: return Lang.T("IA (RNNoise)", "AI (RNNoise)");
             default: return Lang.T("Léger (téléphone)", "Light (phone)");
         }
+    }
+
+    // Casque Sony WH-1000 : les réglages du casque (qualité de connexion, DSEE, multipoint) ne sont modifiables que par l'appli de Sony ;
+    // cette fenêtre l'ouvre d'un geste, avec les réglages du Bluetooth et des effets sonores du téléphone, et rappelle quoi désactiver.
+    static void showSony(final MainActivity a) {
+        LinearLayout col = Ui.column(a);
+        Dialog sd = Ui.window(a, "Casque Sony WH-1000", Ui.scroll(a, col), false);
+        add(col, a, Lang.T("Ouvrir Sony Headphones Connect", "Open Sony Headphones Connect"), new View.OnClickListener() {
+            public void onClick(View v) {
+                android.content.Intent i = a.getPackageManager().getLaunchIntentForPackage("com.sony.songpal.mdr");
+                if (i == null) { android.widget.Toast.makeText(a, Lang.T("Sony Headphones Connect n'est pas installée", "Sony Headphones Connect is not installed"), android.widget.Toast.LENGTH_LONG).show(); return; }
+                try { a.startActivity(i); } catch (Exception e) { }
+            }
+        });
+        add(col, a, Lang.T("Réglages Bluetooth du téléphone", "Phone Bluetooth settings"), new View.OnClickListener() {
+            public void onClick(View v) { try { a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)); } catch (Exception e) { } }
+        });
+        add(col, a, Lang.T("Effets sonores du téléphone", "Phone sound effects"), new View.OnClickListener() {
+            public void onClick(View v) { try { a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_SOUND_SETTINGS)); } catch (Exception e) { } }
+        });
+        col.addView(Ui.small(a, Lang.T("Ces réglages ne peuvent pas être changés depuis PhoneSDRLink (le casque n'accepte que l'appli de Sony) : les boutons ci-dessus les ouvrent directement. Si le son se coupe sur les signaux forts, essayez dans Headphones Connect : Système › Qualité de connexion = « Connexion stable » ; Son › DSEE Extreme = Désactivé ; Connexion multipoint = Désactivée si un PC ou un autre appareil est associé ; Contrôle du son adaptatif et Speak-to-Chat = Désactivés. Sur le téléphone : Effets sonores (Dolby / Dirac) = Désactivés. Le limiteur de niveau de SET peut aussi aider.",
+            "These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = \"Prioritize stable connection\"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.")));
+        Ui.closeOnTap(sd, col);
+        sd.show();
+    }
+
+    static String limLabel(Store st) {
+        return Lang.T("Limiteur de niveau", "Level limiter") + " : " + (st.limOn ? st.limThr + " dB" : "OFF");
+    }
+
+    // Limiteur de niveau : coche, seuil (-30 à -2 dB) et vitesse de retour ; le bouton de SET est vert quand il est actif.
+    static void showLimiter(final MainActivity a, final Button owner) {
+        final Store st = a.st;
+        LinearLayout col = Ui.column(a);
+        Dialog ld = Ui.window(a, Lang.T("Limiteur de niveau", "Level limiter"), Ui.scroll(a, col), false);
+        col.addView(toggle(a, Lang.T("Limiteur de niveau", "Level limiter"), st.limOn, new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) { st.limOn = on; st.save(); a.applyAudio(); Ui.paint(owner, on, Ui.on()); owner.setText(limLabel(st)); }
+        }));
+        final TextView lv = Ui.label(a, "");
+        final SeekBar sb = new SeekBar(a);
+        sb.setMax(28);   // 0 = -30 dB, 28 = -2 dB
+        sb.setProgress(st.limThr + 30);
+        lv.setText(Lang.F("Seuil : {0} dB", "Threshold: {0} dB", st.limThr));
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar s, int p, boolean u) {
+                lv.setText(Lang.F("Seuil : {0} dB", "Threshold: {0} dB", p - 30));
+                if (u) { st.limThr = p - 30; a.applyAudio(); owner.setText(limLabel(st)); }
+            }
+            public void onStartTrackingTouch(SeekBar s) { }
+            public void onStopTrackingTouch(SeekBar s) { st.save(); }
+        });
+        col.addView(lv, Ui.lp(-1, -2, 0, a, 6));
+        col.addView(sb);
+        final int[] rel = { 50, 100, 200, 400, 800 };
+        String[] names = new String[rel.length];
+        int ri = 2;
+        for (int i = 0; i < rel.length; i++) { names[i] = rel[i] + " ms"; if (rel[i] == st.limRel) ri = i; }
+        DlgDecoder.choice(a, col, Lang.T("Retour au niveau normal", "Release time"), names, ri,
+            new DlgDecoder.Pick() { public void chose(int i) { st.limRel = rel[i]; st.save(); a.applyAudio(); } });
+        col.addView(Ui.small(a, Lang.T("Ramène les pointes de son au-dessous du seuil, sans changer le niveau des signaux faibles. Utile quand un signal fort coupe ou hache le son sur un casque Bluetooth. Plus le seuil est bas (-20 dB), plus la limitation est forte ; -10 dB est un bon départ. Un retour long donne un son plus doux, un retour court suit mieux la parole.",
+            "Brings sound peaks below the threshold without changing the level of weak signals. Useful when a strong signal cuts or chops the sound on a Bluetooth headset. The lower the threshold (-20 dB), the stronger the limiting; -10 dB is a good start. A long release sounds smoother, a short one follows speech better.")));
+        Ui.closeOnTap(ld, col);
+        ld.show();
     }
 
     static String reloadLabel(Store st) {
