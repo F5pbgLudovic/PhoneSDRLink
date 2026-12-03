@@ -894,3 +894,4 @@ Hide	Slėpti
 Show	Rodyti
 Translator	Vertėjas
 Equalizer	Ekvalaizeris
+stop requested at {0}	sustabdyti prašyta {0}

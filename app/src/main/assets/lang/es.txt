@@ -894,3 +894,4 @@ Hide	Ocultar
 Show	Mostrar
 Translator	Traductor
 Equalizer	Ecualizador
+stop requested at {0}	detención solicitada a las {0}

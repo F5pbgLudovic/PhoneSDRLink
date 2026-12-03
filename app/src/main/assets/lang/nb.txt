@@ -894,3 +894,4 @@ Hide	Skjul
 Show	Vis
 Translator	Oversetter
 Equalizer	Equalizer
+stop requested at {0}	stopp forespurt kl. {0}

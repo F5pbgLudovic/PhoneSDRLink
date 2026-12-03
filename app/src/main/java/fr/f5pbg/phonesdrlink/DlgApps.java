@@ -31,6 +31,7 @@ import java.util.List;
 final class DlgApps {
     static final long WINDOW_MS = 12L * 3600 * 1000;   // applications utilisées dans les 12 dernières heures
     static boolean showSystem;
+    static final java.util.HashMap<String, Long> stopped = new java.util.HashMap<String, Long>();   // application -> heure de la demande d'arrêt
 
     static boolean allowed(Context c) {
         try {
@@ -78,6 +79,8 @@ final class DlgApps {
             for (UsageStats u : all) {
                 String p = u.getPackageName();
                 if (u.getLastTimeUsed() < now - WINDOW_MS || p.equals(a.getPackageName()) || !seen.add(p)) continue;
+                Long sa0 = stopped.get(p);
+                if (sa0 != null && u.getLastTimeUsed() <= sa0 + 30000) continue;   // arrêtée : disparaît de la liste tant qu'elle n'a pas été relancée (l'arrêt compte lui-même comme un usage)
                 try {
                     ApplicationInfo ai = pm.getApplicationInfo(p, 0);
                     boolean sys = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
@@ -95,12 +98,17 @@ final class DlgApps {
             long min = Math.max(0, (now - u.getLastTimeUsed()) / 60000);
             String ago = min < 60 ? min + " min" : (min / 60) + " h " + (min % 60) + " min";
             final String label = name;
-            Button b = DlgSettings.add(col, a, name + "  —  " + Lang.F("il y a {0}", "{0} ago", ago), new View.OnClickListener() {
+            Long sa = stopped.get(p);
+            String stp = sa == null ? "" : "  ✔ " + Lang.F("arrêt demandé à {0}", "stop requested at {0}", new java.text.SimpleDateFormat("HH:mm:ss").format(new java.util.Date(sa)));
+            Button b = DlgSettings.add(col, a, name + "  —  " + Lang.F("il y a {0}", "{0} ago", ago) + stp, new View.OnClickListener() {
                 public void onClick(View v) {
                     try { ((ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE)).killBackgroundProcesses(p); } catch (Exception e) { }
                     Toast.makeText(a, Lang.F("Arrêt demandé : {0}", "Stop requested: {0}", label), Toast.LENGTH_SHORT).show();
-                    v.setEnabled(false);
-                    v.setAlpha(0.4f);
+                    stopped.put(p, System.currentTimeMillis());
+                    // La liste est réactualisée une seconde après la demande (mémoire libre et marque « arrêt demandé »), puis à nouveau.
+                    final Runnable again = new Runnable() { public void run() { if (d.isShowing()) fill(a, col, d); } };
+                    col.postDelayed(again, 1200);
+                    col.postDelayed(again, 4000);
                 }
             });
             b.setOnLongClickListener(new View.OnLongClickListener() {

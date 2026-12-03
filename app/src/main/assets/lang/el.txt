@@ -894,3 +894,4 @@ Hide	Απόκρυψη
 Show	Εμφάνιση
 Translator	Μεταφραστής
 Equalizer	Ισοσταθμιστής
+stop requested at {0}	διακοπή ζητήθηκε στις {0}

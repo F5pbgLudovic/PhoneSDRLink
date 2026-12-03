@@ -894,3 +894,4 @@ Hide	Dölj
 Show	Visa
 Translator	Översättare
 Equalizer	Equalizer
+stop requested at {0}	stopp begärt kl. {0}

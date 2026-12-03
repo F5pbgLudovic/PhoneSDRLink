@@ -894,3 +894,4 @@ Hide	Elrejt
 Show	Mutat
 Translator	Fordító
 Equalizer	Hangszínszabályzó
+stop requested at {0}	leállítás kérve ekkor: {0}

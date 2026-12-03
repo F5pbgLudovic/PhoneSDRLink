@@ -894,3 +894,4 @@ Hide	Sakrij
 Show	Prikaži
 Translator	Prevoditelj
 Equalizer	Ekvilizator
+stop requested at {0}	zaustavljanje zatraženo u {0}

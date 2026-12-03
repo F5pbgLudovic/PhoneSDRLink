@@ -894,3 +894,4 @@ Hide	Piilota
 Show	Näytä
 Translator	Kääntäjä
 Equalizer	Taajuuskorjain
+stop requested at {0}	pysäytys pyydetty klo {0}

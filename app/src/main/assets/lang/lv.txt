@@ -894,3 +894,4 @@ Hide	Slēpt
 Show	Rādīt
 Translator	Tulkotājs
 Equalizer	Ekvalaizers
+stop requested at {0}	apturēšana pieprasīta plkst. {0}

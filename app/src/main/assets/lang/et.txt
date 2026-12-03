@@ -894,3 +894,4 @@ Hide	Peida
 Show	Näita
 Translator	Tõlkija
 Equalizer	Ekvalaiser
+stop requested at {0}	peatamine taotletud kell {0}

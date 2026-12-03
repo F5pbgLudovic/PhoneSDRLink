@@ -894,3 +894,4 @@ Hide	Skryť
 Show	Zobraziť
 Translator	Prekladač
 Equalizer	Ekvalizér
+stop requested at {0}	zastavenie vyžiadané o {0}

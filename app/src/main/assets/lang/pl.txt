@@ -894,3 +894,4 @@ Hide	Ukryj
 Show	Pokaż
 Translator	Tłumacz
 Equalizer	Korektor
+stop requested at {0}	zatrzymanie zażądane o {0}

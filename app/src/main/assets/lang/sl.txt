@@ -894,3 +894,4 @@ Hide	Skrij
 Show	Pokaži
 Translator	Prevajalnik
 Equalizer	Izenačevalnik
+stop requested at {0}	ustavitev zahtevana ob {0}

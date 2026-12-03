@@ -894,3 +894,4 @@ Hide	Ascunde
 Show	Arată
 Translator	Traducător
 Equalizer	Egalizor
+stop requested at {0}	oprire solicitată la {0}

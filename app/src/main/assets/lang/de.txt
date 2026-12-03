@@ -894,3 +894,4 @@ Hide	Ausblenden
 Show	Einblenden
 Translator	Übersetzer
 Equalizer	Equalizer
+stop requested at {0}	Beenden um {0} angefordert

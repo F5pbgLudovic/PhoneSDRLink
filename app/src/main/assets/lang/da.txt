@@ -894,3 +894,4 @@ Hide	Skjul
 Show	Vis
 Translator	Oversætter
 Equalizer	Equalizer
+stop requested at {0}	stop anmodet kl. {0}

@@ -894,3 +894,4 @@ Hide	Ocultar
 Show	Mostrar
 Translator	Tradutor
 Equalizer	Equalizador
+stop requested at {0}	paragem pedida às {0}

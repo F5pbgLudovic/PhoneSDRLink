@@ -894,3 +894,4 @@ Hide	Verberg
 Show	Toon
 Translator	Vertaler
 Equalizer	Equalizer
+stop requested at {0}	stop gevraagd om {0}

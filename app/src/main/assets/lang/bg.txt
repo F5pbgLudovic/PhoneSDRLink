@@ -894,3 +894,4 @@ Hide	Скрий
 Show	Покажи
 Translator	Преводач
 Equalizer	Еквалайзер
+stop requested at {0}	спиране заявено в {0}
