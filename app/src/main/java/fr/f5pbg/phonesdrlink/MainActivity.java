@@ -1173,17 +1173,25 @@ public class MainActivity extends Activity {
     // « Réinitialisation automatique WEBSDR » : si la page reste 30 s sans produire de son alors que le volume n'est pas à zéro
     // (téléphone, mute de l'application, curseur de la page), la page est rechargée ; 3 essais de suite au plus par WebSDR.
     int autoTries, watchCat = 1;
+    long soundOkSince;
     final Runnable watchRun = new Runnable() {
         public void run() {
             h.postDelayed(this, 3000);
-            if (!st.autoReload || sdrKind.isEmpty() || autoTries >= 3) return;
+            if (!st.autoReload || sdrKind.isEmpty()) return;
             web.evaluateJavascript("(function(){try{return window.__sdrlink?__sdrlink.silentMs():-1}catch(e){return -1}})()", new android.webkit.ValueCallback<String>() {
                 public void onReceiveValue(String v) {
                     long ms;
                     try { ms = Long.parseLong(v.trim()); } catch (Exception e) { return; }
                     int cat = ms < 0 ? (int) ms : 0;   // -1 : rien à surveiller, -2 : volume ou mute de la page
                     if (cat != watchCat) { watchCat = cat; DiagLog.add(cat == -2 ? "Surveillance du son suspendue : volume ou mute de la page" : cat == -1 ? "Surveillance du son : rien à surveiller" : "Surveillance du son active"); }
-                    if (ms >=st.reloadSec * 1000L && st.autoReload) {
+                    // 1.40 : le compteur d'essais repart à zéro quand le son est revenu depuis plus d'une minute (sinon 3 time-out dans la
+                    // journée suffisaient à désactiver la relance jusqu'au changement de WebSDR).
+                    if (ms >= 0 && ms < 5000) {
+                        if (soundOkSince == 0) soundOkSince = System.currentTimeMillis();
+                        else if (autoTries > 0 && System.currentTimeMillis() - soundOkSince > 60000) { autoTries = 0; DiagLog.add("Son rétabli : compteur de relances remis à zéro"); }
+                    } else soundOkSince = 0;
+                    if (ms >= st.reloadSec * 1000L && st.autoReload && autoTries < 3) {
+                        soundOkSince = 0;
                         autoTries++;
                         status(Lang.F("Plus de son depuis {0} s : le WebSDR est rechargé.", "No sound for {0} s: the WebSDR is reloaded.", st.reloadSec));
                         DiagLog.add("Plus de son depuis " + st.reloadSec + " s : page rechargée (essai " + autoTries + ")");

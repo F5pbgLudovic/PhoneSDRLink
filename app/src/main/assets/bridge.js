@@ -534,7 +534,10 @@
       if (!L.watchOn) return;
       // Pas de son lancé par la page (jamais démarré) ou page cachée : rien à réinitialiser. Mais un son qui a tourné puis dont
       // le contexte audio est suspendu ou fermé (arrêt par le serveur : « session timed out ») compte comme un son perdu.
-      if (realVis() === 'hidden' || (!running && !L.everRan)) L.lastSound = now;
+      // 1.40 : écran éteint (page « cachée » par Android), la surveillance reste active tant que le contexte audio tourne : un silence
+      // total prolongé alors que le contexte « running » est un time-out du serveur et doit relancer le WebSDR. Contexte suspendu par
+      // le système écran éteint : on attend le réveil (le garde de réveil de l'application s'en charge).
+      if (realVis() === 'hidden' ? !running : (!running && !L.everRan)) L.lastSound = now;
     }, 1000);
     // Rapport signal sur bruit pour « Pause sur signal » du scan : un analyseur léger (FFT de 1024, lu seulement quand le scan le demande,
     // 5 à 7 fois par seconde) sur l'entrée commune. S/N = moyenne du dixième le plus fort des raies de 250 à 2800 Hz moins le
