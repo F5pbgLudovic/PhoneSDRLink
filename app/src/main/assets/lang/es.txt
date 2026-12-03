@@ -878,3 +878,19 @@ Phone Bluetooth settings	Ajustes Bluetooth del teléfono
 Phone sound effects	Efectos de sonido del teléfono
 Sony Headphones Connect is not installed	Sony Headphones Connect no está instalada
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Estos ajustes no se pueden cambiar desde PhoneSDRLink (los auriculares solo aceptan la app de Sony): los botones de arriba los abren directamente. Si el sonido se corta con señales fuertes, pruebe en Headphones Connect: Sistema › Calidad de conexión = conexión estable; Sonido › DSEE Extreme = Desactivado; Multipunto = Desactivado si hay un PC u otro dispositivo emparejado; Adaptive Sound Control y Speak-to-Chat = Desactivados. En el teléfono: Efectos de sonido (Dolby / Dirac) = Desactivados. El limitador de nivel de SET también puede ayudar.
+Cut below 50 Hz (high-pass filter)	Cortar por debajo de 50 Hz (filtro paso alto)
+Control listening (diagnostic)	Escucha de control (diagnóstico)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR en una página http: se procesa en el hilo principal de la página, el sonido puede degradarse (eco, cortes). Desactive el DNF/DNR en SET si hace falta.
+Recent apps (stop)	Apps recientes (detener)
+Free memory: {0} MB of {1} MB	Memoria libre: {0} MB de {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android no permite que una app vea todas las apps en ejecución: la lista muestra las usadas en las últimas 12 horas. Un toque detiene sus procesos en segundo plano; una pulsación larga abre su ficha, donde se puede «Forzar detención». Una app con servicio en primer plano (música, llamada, seguimiento) no se detiene con un toque.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Para listar las apps recientes, Android exige el permiso «Acceso a datos de uso»: pulse el botón, elija PhoneSDRLink, permítalo y vuelva aquí.
+Allow access (Settings)	Permitir acceso (Ajustes)
+Also show system apps	Mostrar también las apps del sistema
+No recent app	Ninguna app reciente
+{0} ago	hace {0}
+Stop requested: {0}	Detención solicitada: {0}
+Hide	Ocultar
+Show	Mostrar
+Translator	Traductor
+Equalizer	Ecualizador

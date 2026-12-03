@@ -878,3 +878,19 @@ Phone Bluetooth settings	A telefon Bluetooth-beállításai
 Phone sound effects	A telefon hangeffektusai
 Sony Headphones Connect is not installed	A Sony Headphones Connect nincs telepítve
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Ezek a beállítások nem módosíthatók a PhoneSDRLinkből (a fejhallgató csak a Sony alkalmazását fogadja el): a fenti gombok közvetlenül megnyitják őket. Ha erős jeleknél megszakad a hang, próbálja a Headphones Connectben: Rendszer › Kapcsolat minősége = stabil kapcsolat; Hang › DSEE Extreme = Ki; Multipoint = Ki, ha számítógép vagy más eszköz is párosítva van; Adaptive Sound Control és Speak-to-Chat = Ki. A telefonon: hangeffektusok (Dolby / Dirac) = Ki. A SET szintkorlátozója is segíthet.
+Cut below 50 Hz (high-pass filter)	Vágás 50 Hz alatt (felüláteresztő szűrő)
+Control listening (diagnostic)	Ellenőrző hallgatás (diagnosztika)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR http oldalon: a feldolgozás az oldal fő szálán fut, a hang romolhat (visszhang, kihagyás). Szükség esetén kapcsolja ki a DNF/DNR-t a SET-ben.
+Recent apps (stop)	Legutóbbi alkalmazások (leállítás)
+Free memory: {0} MB of {1} MB	Szabad memória: {0} MB / {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Az Android nem engedi, hogy egy alkalmazás lássa az összes futó alkalmazást: a lista az utolsó 12 órában használtakat mutatja. Érintésre leáll a háttérfolyamatuk; hosszú nyomásra megnyílik az adatlapjuk, ahol a „Kényszerített leállítás” lehetséges. Az előtérszolgáltatású alkalmazást (zene, hívás, követés) az érintés nem állítja le.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	A legutóbbi alkalmazások listájához az Android a „Használati adatok elérése” engedélyt kéri: nyomja meg a gombot, válassza a PhoneSDRLinket, engedélyezze, majd térjen vissza.
+Allow access (Settings)	Hozzáférés engedélyezése (Beállítások)
+Also show system apps	Rendszeralkalmazások megjelenítése is
+No recent app	Nincs legutóbbi alkalmazás
+{0} ago	{0} ezelőtt
+Stop requested: {0}	Leállítás kérve: {0}
+Hide	Elrejt
+Show	Mutat
+Translator	Fordító
+Equalizer	Hangszínszabályzó

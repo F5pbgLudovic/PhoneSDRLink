@@ -878,3 +878,19 @@ Phone Bluetooth settings	Bluetooth postavke telefona
 Phone sound effects	Zvučni efekti telefona
 Sony Headphones Connect is not installed	Sony Headphones Connect nije instalirana
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Ove se postavke ne mogu mijenjati iz PhoneSDRLink (slušalice prihvaćaju samo Sonyjevu aplikaciju): gumbi gore otvaraju ih izravno. Ako se zvuk prekida na jakim signalima, probajte u Headphones Connect: Sustav › Kvaliteta veze = stabilna veza; Zvuk › DSEE Extreme = Isključeno; Multipoint = Isključeno ako je uparen PC ili drugi uređaj; Adaptive Sound Control i Speak-to-Chat = Isključeno. Na telefonu: zvučni efekti (Dolby / Dirac) = Isključeno. Može pomoći i ograničavač razine u SET-u.
+Cut below 50 Hz (high-pass filter)	Odreži ispod 50 Hz (visokopropusni filtar)
+Control listening (diagnostic)	Kontrolno slušanje (dijagnostika)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR na http stranici: obrada u glavnoj niti stranice, zvuk se može pogoršati (jeka, prekidi). Po potrebi isključite DNF/DNR u SET-u.
+Recent apps (stop)	Nedavne aplikacije (zaustavi)
+Free memory: {0} MB of {1} MB	Slobodna memorija: {0} MB od {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android ne dopušta aplikaciji da vidi sve pokrenute aplikacije: popis prikazuje one korištene u zadnjih 12 sati. Dodir zaustavlja njihove pozadinske procese; dugi pritisak otvara njihovu stranicu na kojoj je moguće „Prisilno zaustavi“. Aplikacija s uslugom u prednjem planu (glazba, poziv, praćenje) ne zaustavlja se dodirom.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Za popis nedavnih aplikacija Android traži dopuštenje „Pristup podacima o korištenju“: pritisnite gumb, odaberite PhoneSDRLink, dopustite i vratite se ovdje.
+Allow access (Settings)	Dopusti pristup (Postavke)
+Also show system apps	Prikaži i sistemske aplikacije
+No recent app	Nema nedavnih aplikacija
+{0} ago	prije {0}
+Stop requested: {0}	Zaustavljanje zatraženo: {0}
+Hide	Sakrij
+Show	Prikaži
+Translator	Prevoditelj
+Equalizer	Ekvilizator

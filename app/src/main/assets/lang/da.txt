@@ -878,3 +878,19 @@ Phone Bluetooth settings	Telefonens Bluetooth-indstillinger
 Phone sound effects	Telefonens lydeffekter
 Sony Headphones Connect is not installed	Sony Headphones Connect er ikke installeret
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Disse indstillinger kan ikke ændres fra PhoneSDRLink (headsettet accepterer kun Sonys app): knapperne ovenfor åbner dem direkte. Hvis lyden afbrydes ved stærke signaler, prøv i Headphones Connect: System › Forbindelseskvalitet = stabil forbindelse; Lyd › DSEE Extreme = Fra; Multipoint = Fra, hvis en pc eller anden enhed er parret; Adaptive Sound Control og Speak-to-Chat = Fra. På telefonen: Lydeffekter (Dolby / Dirac) = Fra. Niveaubegrænseren i SET kan også hjælpe.
+Cut below 50 Hz (high-pass filter)	Fjern under 50 Hz (højpasfilter)
+Control listening (diagnostic)	Kontrollytning (diagnostik)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR på en http-side: behandles i sidens hovedtråd, lyden kan forringes (ekko, udfald). Slå DNF/DNR fra i SET om nødvendigt.
+Recent apps (stop)	Seneste apps (stop)
+Free memory: {0} MB of {1} MB	Ledig hukommelse: {0} MB af {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android lader ikke en app se alle kørende apps: listen viser apps brugt de seneste 12 timer. Et tryk stopper deres baggrundsprocesser; et langt tryk åbner deres infoside, hvor "Tving stop" er muligt. En app med en forgrundstjeneste (musik, opkald, sporing) stoppes ikke af et tryk.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	For at vise de seneste apps kræver Android tilladelsen "Adgang til brugsdata": tryk på knappen, vælg PhoneSDRLink og tillad den, og vend tilbage hertil.
+Allow access (Settings)	Tillad adgang (Indstillinger)
+Also show system apps	Vis også systemapps
+No recent app	Ingen seneste app
+{0} ago	for {0} siden
+Stop requested: {0}	Stop anmodet: {0}
+Hide	Skjul
+Show	Vis
+Translator	Oversætter
+Equalizer	Equalizer

@@ -878,3 +878,19 @@ Phone Bluetooth settings	Nastavenia Bluetooth telefónu
 Phone sound effects	Zvukové efekty telefónu
 Sony Headphones Connect is not installed	Sony Headphones Connect nie je nainštalovaná
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Tieto nastavenia nemožno meniť z PhoneSDRLink (slúchadlá prijímajú iba aplikáciu Sony): tlačidlá vyššie ich otvoria priamo. Ak sa zvuk pri silných signáloch prerušuje, skúste v Headphones Connect: Systém › Kvalita pripojenia = stabilné pripojenie; Zvuk › DSEE Extreme = vypnuté; Multipoint = vypnuté, ak je spárovaný počítač alebo iné zariadenie; Adaptive Sound Control a Speak-to-Chat = vypnuté. V telefóne: zvukové efekty (Dolby / Dirac) = vypnuté. Pomôcť môže aj obmedzovač úrovne v SET.
+Cut below 50 Hz (high-pass filter)	Odrezať pod 50 Hz (horná priepusť)
+Control listening (diagnostic)	Kontrolné počúvanie (diagnostika)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR na stránke http: spracovanie beží v hlavnom vlákne stránky, zvuk sa môže zhoršiť (ozvena, výpadky). V prípade potreby DNF/DNR vypnite v SET.
+Recent apps (stop)	Posledné aplikácie (zastaviť)
+Free memory: {0} MB of {1} MB	Voľná pamäť: {0} MB z {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android nedovolí aplikácii vidieť všetky bežiace aplikácie: zoznam ukazuje aplikácie použité za posledných 12 hodín. Ťuknutie zastaví ich procesy na pozadí; dlhé stlačenie otvorí ich kartu, kde je možné „Vynútiť zastavenie“. Aplikácia so službou v popredí (hudba, hovor, sledovanie) sa ťuknutím nezastaví.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Na zobrazenie posledných aplikácií vyžaduje Android oprávnenie „Prístup k údajom o používaní“: stlačte tlačidlo, vyberte PhoneSDRLink, povoľte a vráťte sa sem.
+Allow access (Settings)	Povoliť prístup (Nastavenia)
+Also show system apps	Zobraziť aj systémové aplikácie
+No recent app	Žiadna nedávna aplikácia
+{0} ago	pred {0}
+Stop requested: {0}	Zastavenie vyžiadané: {0}
+Hide	Skryť
+Show	Zobraziť
+Translator	Prekladač
+Equalizer	Ekvalizér

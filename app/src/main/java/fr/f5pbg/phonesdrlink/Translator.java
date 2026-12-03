@@ -430,9 +430,9 @@ final class Translator {
             public void onInit(int s) {
                 if (s != TextToSpeech.SUCCESS || tts == null) { problemVoice(Lang.T("Traduction : synthèse vocale du téléphone indisponible", "Translation: phone speech synthesis unavailable")); tts = null; return; }
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-                    public void onStart(String id) { speakEvent(true); }
-                    public void onDone(String id) { speakEvent(false); }
-                    public void onError(String id) { speakEvent(false); }
+                    public void onStart(String id) { }
+                    public void onDone(String id) { speakEnd(id); }
+                    public void onError(String id) { speakEnd(id); }
                 });
                 ttsReady = true;
                 applyVoice();
@@ -442,11 +442,36 @@ final class Translator {
         });
     }
 
-    void speakEvent(final boolean start) {
+    // Phrases envoyées à la voix et pas encore terminées (identifiant -> heure d'envoi). Le son reçu reste coupé (si l'option est cochée)
+    // tant que cette liste n'est pas vide : deux phrases qui s'enchaînent ne le rouvrent pas entre elles (sinon le son « pompe »).
+    final java.util.LinkedHashMap<String, Long> pendingUtt = new java.util.LinkedHashMap<String, Long>();
+    boolean speakingShown;
+    final Runnable speakCheck = new Runnable() {
+        public void run() {
+            long now = System.currentTimeMillis();
+            java.util.Iterator<java.util.Map.Entry<String, Long>> it = pendingUtt.entrySet().iterator();
+            while (it.hasNext()) if (now - it.next().getValue() > 25000) it.remove();   // fin jamais annoncée par la voix : on l'oublie
+            showSpeaking();
+            if (!pendingUtt.isEmpty()) h.postDelayed(this, 3000);
+        }
+    };
+
+    void showSpeaking() {
+        boolean on = !pendingUtt.isEmpty();
+        if (on == speakingShown) return;
+        speakingShown = on;
+        speaking = on ? 1 : 0;
+        if (!stopped) ls.onSpeaking(on);
+    }
+
+    void speakEnd(final String id) {
         h.post(new Runnable() {
             public void run() {
-                if (start) speaking++; else speaking = Math.max(0, speaking - 1);
-                if (!stopped) ls.onSpeaking(speaking > 0);
+                pendingUtt.remove(id);
+                if (pendingUtt.isEmpty()) {   // petite attente : la phrase suivante peut arriver juste après
+                    h.removeCallbacks(speakCheck);
+                    h.postDelayed(speakCheck, 600);
+                }
             }
         });
     }
@@ -492,19 +517,32 @@ final class Translator {
     void speakNow(String text) {
         try {
             applyVoice();
-            tts.speak(text, TextToSpeech.QUEUE_ADD, null, "tr" + System.nanoTime());
+            // Voix en retard (plus de 2 phrases en attente) : les anciennes sont abandonnées, sinon le retard grandit et le son reçu
+            // reste coupé ou saccadé pendant toute la lecture.
+            if (pendingUtt.size() >= 3) {
+                tts.stop();
+                pendingUtt.clear();
+                DiagLog.add("Traduction : voix en retard, phrases anciennes abandonnées");
+            }
+            String id = "tr" + System.nanoTime();
+            pendingUtt.put(id, System.currentTimeMillis());
+            h.removeCallbacks(speakCheck);
+            h.postDelayed(speakCheck, 3000);
+            showSpeaking();
+            tts.speak(text, TextToSpeech.QUEUE_ADD, null, id);
         } catch (Exception e) { }
     }
 
     void stopVoice() {
         pendingSay.clear();
         try { if (tts != null) tts.stop(); } catch (Exception e) { }
-        speaking = 0;
-        if (!stopped) ls.onSpeaking(false);
+        pendingUtt.clear();
+        h.removeCallbacks(speakCheck);
+        showSpeaking();
     }
 
     void shutdownTts() {
         try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) { }
-        tts = null; ttsReady = false; speaking = 0;
+        tts = null; ttsReady = false; speaking = 0; pendingUtt.clear(); h.removeCallbacks(speakCheck); speakingShown = false;
     }
 }

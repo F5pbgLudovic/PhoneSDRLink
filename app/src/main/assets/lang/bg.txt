@@ -878,3 +878,19 @@ Phone Bluetooth settings	Bluetooth настройки на телефона
 Phone sound effects	Звукови ефекти на телефона
 Sony Headphones Connect is not installed	Sony Headphones Connect не е инсталирано
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Тези настройки не могат да се променят от PhoneSDRLink (слушалките приемат само приложението на Sony): бутоните горе ги отварят директно. Ако звукът прекъсва при силни сигнали, опитайте в Headphones Connect: Система › Качество на връзката = стабилна връзка; Звук › DSEE Extreme = изкл.; Multipoint = изкл., ако е свързан компютър или друго устройство; Adaptive Sound Control и Speak-to-Chat = изкл. На телефона: звукови ефекти (Dolby / Dirac) = изкл. Ограничителят на нивото в SET също може да помогне.
+Cut below 50 Hz (high-pass filter)	Отрязване под 50 Hz (високочестотен филтър)
+Control listening (diagnostic)	Контролно слушане (диагностика)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR на http страница: обработката е в главната нишка на страницата, звукът може да се влоши (ехо, прекъсвания). Изключете DNF/DNR в SET при нужда.
+Recent apps (stop)	Скорошни приложения (спиране)
+Free memory: {0} MB of {1} MB	Свободна памет: {0} MB от {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android не позволява на приложение да вижда всички работещи приложения: списъкът показва ползваните през последните 12 часа. Докосване спира фоновите им процеси; дълго натискане отваря страницата им, където е възможно „Принудително спиране“. Приложение с услуга на преден план (музика, разговор, следене) не се спира с докосване.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	За списъка със скорошни приложения Android изисква разрешение „Достъп до данни за използване“: натиснете бутона, изберете PhoneSDRLink и го разрешете, после се върнете тук.
+Allow access (Settings)	Разреши достъпа (Настройки)
+Also show system apps	Показвай и системните приложения
+No recent app	Няма скорошно приложение
+{0} ago	преди {0}
+Stop requested: {0}	Заявено спиране: {0}
+Hide	Скрий
+Show	Покажи
+Translator	Преводач
+Equalizer	Еквалайзер

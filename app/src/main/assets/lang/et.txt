@@ -878,3 +878,19 @@ Phone Bluetooth settings	Telefoni Bluetoothi seaded
 Phone sound effects	Telefoni heliefektid
 Sony Headphones Connect is not installed	Sony Headphones Connect pole paigaldatud
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Neid seadeid ei saa PhoneSDRLinkist muuta (kõrvaklapid võtavad vastu ainult Sony rakendust): ülaltoodud nupud avavad need otse. Kui heli katkeb tugevatel signaalidel, proovige Headphones Connectis: Süsteem › Ühenduse kvaliteet = stabiilne ühendus; Heli › DSEE Extreme = Väljas; Multipoint = Väljas, kui arvuti või muu seade on seotud; Adaptive Sound Control ja Speak-to-Chat = Väljas. Telefonis: heliefektid (Dolby / Dirac) = Väljas. Aidata võib ka SET-i taseme piiraja.
+Cut below 50 Hz (high-pass filter)	Lõika alla 50 Hz (kõrgpääsfilter)
+Control listening (diagnostic)	Kontrollkuulamine (diagnostika)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR http-lehel: töötlus toimub lehe põhilõimes, heli võib halveneda (kaja, katkestused). Vajadusel lülitage DNF/DNR SET-is välja.
+Recent apps (stop)	Hiljutised rakendused (peata)
+Free memory: {0} MB of {1} MB	Vaba mälu: {0} MB / {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android ei luba rakendusel näha kõiki töötavaid rakendusi: loend näitab viimase 12 tunni jooksul kasutatuid. Puudutus peatab nende taustaprotsessid; pikk vajutus avab nende lehe, kus saab „Sunni peatama“. Esiplaani teenusega rakendust (muusika, kõne, jälgimine) puudutus ei peata.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Hiljutiste rakenduste loendiks nõuab Android luba „Kasutusandmete juurdepääs“: vajutage nuppu, valige PhoneSDRLink, lubage see ja naaske siia.
+Allow access (Settings)	Luba juurdepääs (Seaded)
+Also show system apps	Näita ka süsteemirakendusi
+No recent app	Hiljutisi rakendusi pole
+{0} ago	{0} tagasi
+Stop requested: {0}	Peatamine taotletud: {0}
+Hide	Peida
+Show	Näita
+Translator	Tõlkija
+Equalizer	Ekvalaiser

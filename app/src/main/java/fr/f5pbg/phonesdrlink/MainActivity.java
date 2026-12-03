@@ -63,6 +63,8 @@ public class MainActivity extends Activity {
     LinearLayout root, controls;
     FrameLayout webFrame;
     LinearLayout right, barRow, zoomBox;
+    Button btnHide;      // « Masquer » : arrête l'affichage du WebSDR (non mémorisé)
+    boolean pageHidden;
     Button btnWeb, btnSet, btnRec, btnMute, btnLock, btnMode, btnScan, btnScanConf, btnMem, btnStep;
     TextView tvFreq, tvStatus, tvPage;
     FreqBar bar;
@@ -416,6 +418,7 @@ public class MainActivity extends Activity {
         tvStatus = Ui.small(this, "");
         tvStatus.setPadding(Ui.dp(this, 6), Ui.dp(this, 2), Ui.dp(this, 6), 0);
         tvStatus.setMinLines(1);
+        tvStatus.setVisibility(View.GONE);
         tvStatus.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { if (apkUrl != null) offerUpdate(updateTag); else if (updateUrl != null) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(updateUrl))); }
         });
@@ -423,7 +426,19 @@ public class MainActivity extends Activity {
         tvPage = Ui.small(this, "");
         tvPage.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 6), Ui.dp(this, 4));
         tvPage.setSingleLine(true);
-        controls.addView(tvPage);
+        // Ligne du nom du WebSDR : le texte, et à droite sous le bouton du pas un petit bouton « Masquer / Démasquer » (même hauteur de ligne).
+        LinearLayout pageRow = Ui.row(this);
+        btnHide = Ui.button(this, "", new View.OnClickListener() { public void onClick(View v) { setPageHidden(!pageHidden); } });
+        btnHide.setTextSize(10);
+        btnHide.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        btnHide.setMinHeight(0);
+        btnHide.setMinimumHeight(0);
+        btnHide.setIncludeFontPadding(false);
+        btnHide.setTranslationY(-Ui.dp(this, 3));   // aligné sur le texte du nom du WebSDR
+        btnHide.setText(Lang.T("Masquer", "Hide"));
+        pageRow.addView(tvPage, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1, this, 0));
+        pageRow.addView(btnHide, Ui.lp(Ui.dp(this, 78), Ui.dp(this, 20), 0, this, 0));
+        controls.addView(pageRow);
 
         web = new WebView(this);
         webFrame = new FrameLayout(this);
@@ -748,18 +763,21 @@ public class MainActivity extends Activity {
         histNote();
         tvFreq.setText(formatFreq(freq));
         btnMode.setText(bwHz > 0 ? modeLabel(mode) + "\n" + bwText(bwHz).replace(" kHz", "k").replace(" Hz", "Hz") : modeLabel(mode));
-        btnStep.setText(stepText(st.stepFor(mode)));
+        btnStep.setText(twoLines(stepText(st.stepFor(mode)), Lang.T("Égaliseur", "Equalizer")));
+        tightButton(btnStep);
         bigRefresh();
     }
 
     void updateButtons() {
         boolean m = muted || callMute || focusMute;
-        btnMute.setText(m ? Lang.T("🔇 Muet", "🔇 Muted") : sleepAt != 0 ? "⏱ " + sleepText() : Lang.T("Muet", "Mute"));
+        btnMute.setText(twoLines(m ? Lang.T("🔇 Muet", "🔇 Muted") : sleepAt != 0 ? "⏱ " + sleepText() : Lang.T("Muet", "Mute"), "Timer"));
+        tightButton(btnMute);
         Ui.paint(btnMute, muted, Ui.danger());
         btnLock.setText(locked ? "🔒 " + Lang.T("Verrou", "Lock") : "🔓 " + Lang.T("Verrou", "Lock"));
         Ui.paint(btnLock, locked, Ui.danger());
         btnRec.setText(recording ? "■ " + recTime() : "● REC");
         Ui.paint(btnRec, recording, Ui.danger());
+        setSetLabel();
         Ui.paint(btnSet, tr != null, trQuota ? 0xFFC86400 : Ui.on());   // vert : traduction en marche (orange : quota du jour épuisé)
         boolean listen = voiceListening();
         btnScan.setText(scanning ? "■ Scan" : "▶ Scan");
@@ -769,6 +787,7 @@ public class MainActivity extends Activity {
 
     void status(String s) {
         tvStatus.setText(s);
+        tvStatus.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE);   // ligne vide : aucune hauteur perdue
     }
 
     static String formatFreq(long hz) {
@@ -1192,10 +1211,51 @@ public class MainActivity extends Activity {
         js("if(window.__sdrlink&&__sdrlink.setSquelch)__sdrlink.setSquelch(" + lv + "," + (meter || sqDialogOpen) + ");");
     }
 
+    long scriptWarnAt;
+    // DNF / DNR en repli ScriptProcessor (pages http : pas d'AudioWorklet) : le calcul est fait sur le fil principal de la page, souvent saturé ;
+    // le son peut se dégrader (écho, coupures). Un avertissement est affiché, au plus une fois par minute.
+    void warnScript(String msg) {
+        if (!msg.contains("|script|")) return;
+        long now = System.currentTimeMillis();
+        if (now - scriptWarnAt < 60000) return;
+        scriptWarnAt = now;
+        status(Lang.T("DNF/DNR sur une page http : traitement sur le fil principal de la page, le son peut se dégrader (écho, coupures). Coupez le DNF/DNR dans SET si besoin.",
+            "DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed."));
+    }
+
+    // Masque (ou rend) l'affichage du WebSDR pour libérer le processeur et le GPU ; le son continue. Remis à zéro au démarrage.
+    void setPageHidden(boolean on) {
+        pageHidden = on;
+        js("if(window.__sdrlink&&__sdrlink.setHide)__sdrlink.setHide(" + on + ");");
+        if (btnHide != null) { btnHide.setText(on ? Lang.T("Démasquer", "Show") : Lang.T("Masquer", "Hide")); Ui.paint(btnHide, on, Ui.on()); }
+    }
+
+    // Texte de bouton sur deux lignes : le libellé en haut, une mention en tout petit dessous (la taille du bouton ne change pas).
+    static CharSequence twoLines(String main, String small) {
+        android.text.SpannableString sp = new android.text.SpannableString(main + "\n" + small);
+        sp.setSpan(new android.text.style.RelativeSizeSpan(0.65f), main.length() + 1, sp.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sp.setSpan(new android.text.style.ForegroundColorSpan(Ui.freqTx()), main.length() + 1, sp.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);   // même couleur que la fréquence principale
+        return sp;
+    }
+
+    void tightButton(Button b) {
+        b.setLineSpacing(0, 0.9f);
+        b.setIncludeFontPadding(false);
+    }
+
+    // Bouton SET : « SET » en haut, « Traducteur » en dessous (appui long = traduction).
+    void setSetLabel() {
+        if (btnSet == null) return;
+        btnSet.setText(twoLines("SET", Lang.T("Traducteur", "Translator")));
+        tightButton(btnSet);
+    }
+
     void applyAudio() {
         applyVolume();
         applySquelch(false);
-        js("if(window.__sdrlink&&__sdrlink.setLimiter)__sdrlink.setLimiter(" + st.limOn + "," + st.limThr + "," + st.limRel + ");");
+        js("if(window.__sdrlink&&__sdrlink.setLimiter)__sdrlink.setLimiter(" + st.limOn + "," + st.limThr + "," + st.limRel + "," + st.hpOn + ");");
+        if (pageHidden) js("if(window.__sdrlink&&__sdrlink.setHide)__sdrlink.setHide(true);");   // la page vient d'être rechargée
+        js("if(window.__sdrlink&&__sdrlink.setMonitor)__sdrlink.setMonitor(" + st.monOn + ");");
         notchSent = notchNow();
         js("if(window.__sdrlink)__sdrlink.setWatch(" + st.autoReload + ");");
         js("if(window.__sdrlink)__sdrlink.setEco(" + st.eco + ");");
@@ -1401,10 +1461,11 @@ public class MainActivity extends Activity {
         if ("click".equals(msg)) { onPageClick(); return; }
         if (msg.startsWith("mp3|")) { recWrite(msg.substring(4)); return; }
         if (msg.equals("mp3end")) { recFinish(); return; }
-        if (msg.startsWith("nf|")) { DiagLog.add("DNF branché : " + msg.substring(3)); return; }
-        if (msg.startsWith("nr|")) { DiagLog.add("DNR branché : " + msg.substring(3)); return; }
+        if (msg.startsWith("nf|")) { DiagLog.add("DNF branché : " + msg.substring(3)); warnScript(msg); return; }
+        if (msg.startsWith("nr|")) { DiagLog.add("DNR branché : " + msg.substring(3)); warnScript(msg); return; }
         if (msg.startsWith("rec|")) { onRecMessage(msg.split("\\|", -1)); return; }
         if (msg.startsWith("dec|")) { onDecMessage(msg); return; }
+        if (msg.startsWith("mon|")) { DiagLog.add(msg.substring(4)); return; }
         if (msg.startsWith("tr|")) { onTrMessage(msg); return; }
         if (msg.startsWith("zv|")) { try { onOwnZoom(Integer.parseInt(msg.substring(3).trim())); } catch (NumberFormatException e) { } return; }
         if (msg.startsWith("dbg|")) { android.util.Log.i("PSDR", "js=" + msg.substring(4)); return; }

@@ -878,3 +878,19 @@ Phone Bluetooth settings	Ρυθμίσεις Bluetooth του τηλεφώνου
 Phone sound effects	Ηχητικά εφέ του τηλεφώνου
 Sony Headphones Connect is not installed	Το Sony Headphones Connect δεν είναι εγκατεστημένο
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Αυτές οι ρυθμίσεις δεν αλλάζουν από το PhoneSDRLink (τα ακουστικά δέχονται μόνο την εφαρμογή της Sony): τα κουμπιά παραπάνω τις ανοίγουν απευθείας. Αν ο ήχος κόβεται σε ισχυρά σήματα, δοκιμάστε στο Headphones Connect: Σύστημα › Ποιότητα σύνδεσης = σταθερή σύνδεση· Ήχος › DSEE Extreme = Off· Multipoint = Off αν υπάρχει συζευγμένος υπολογιστής ή άλλη συσκευή· Adaptive Sound Control και Speak-to-Chat = Off. Στο τηλέφωνο: ηχητικά εφέ (Dolby / Dirac) = Off. Μπορεί να βοηθήσει και ο περιορισμός στάθμης στο SET.
+Cut below 50 Hz (high-pass filter)	Αποκοπή κάτω από 50 Hz (φίλτρο υψηλών)
+Control listening (diagnostic)	Ακρόαση ελέγχου (διάγνωση)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR σε σελίδα http: επεξεργασία στο κύριο νήμα της σελίδας, ο ήχος μπορεί να χειροτερέψει (ηχώ, διακοπές). Απενεργοποιήστε το DNF/DNR στο SET αν χρειαστεί.
+Recent apps (stop)	Πρόσφατες εφαρμογές (διακοπή)
+Free memory: {0} MB of {1} MB	Ελεύθερη μνήμη: {0} MB από {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Το Android δεν επιτρέπει σε μια εφαρμογή να βλέπει όλες τις εφαρμογές που τρέχουν: η λίστα δείχνει όσες χρησιμοποιήθηκαν τις τελευταίες 12 ώρες. Ένα άγγιγμα σταματά τις διεργασίες παρασκηνίου τους· παρατεταμένο πάτημα ανοίγει τη σελίδα τους, όπου υπάρχει «Αναγκαστική διακοπή». Εφαρμογή με υπηρεσία πρώτου πλάνου (μουσική, κλήση, παρακολούθηση) δεν σταματά με άγγιγμα.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Για τη λίστα πρόσφατων εφαρμογών το Android απαιτεί την άδεια «Πρόσβαση χρήσης»: πατήστε το κουμπί, επιλέξτε PhoneSDRLink, επιτρέψτε το και επιστρέψτε εδώ.
+Allow access (Settings)	Να επιτραπεί η πρόσβαση (Ρυθμίσεις)
+Also show system apps	Εμφάνιση και εφαρμογών συστήματος
+No recent app	Καμία πρόσφατη εφαρμογή
+{0} ago	πριν {0}
+Stop requested: {0}	Ζητήθηκε διακοπή: {0}
+Hide	Απόκρυψη
+Show	Εμφάνιση
+Translator	Μεταφραστής
+Equalizer	Ισοσταθμιστής

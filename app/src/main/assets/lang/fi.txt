@@ -878,3 +878,19 @@ Phone Bluetooth settings	Puhelimen Bluetooth-asetukset
 Phone sound effects	Puhelimen äänitehosteet
 Sony Headphones Connect is not installed	Sony Headphones Connect ei ole asennettu
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Näitä asetuksia ei voi muuttaa PhoneSDRLinkistä (kuulokkeet hyväksyvät vain Sonyn sovelluksen): yllä olevat painikkeet avaavat ne suoraan. Jos ääni katkeaa voimakkailla signaaleilla, kokeile Headphones Connectissa: Järjestelmä › Yhteyden laatu = vakaa yhteys; Ääni › DSEE Extreme = Pois; Multipoint = Pois, jos tietokone tai muu laite on pariliitetty; Adaptive Sound Control ja Speak-to-Chat = Pois. Puhelimessa: äänitehosteet (Dolby / Dirac) = Pois. Myös SETin tasonrajoitin voi auttaa.
+Cut below 50 Hz (high-pass filter)	Leikkaa alle 50 Hz (ylipäästösuodin)
+Control listening (diagnostic)	Valvontakuuntelu (diagnostiikka)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR http-sivulla: käsittely tapahtuu sivun pääsäikeessä, ääni voi huonontua (kaiku, katkot). Sammuta DNF/DNR tarvittaessa SETissä.
+Recent apps (stop)	Viimeisimmät sovellukset (pysäytä)
+Free memory: {0} MB of {1} MB	Vapaa muisti: {0} MB / {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android ei salli sovelluksen nähdä kaikkia käynnissä olevia sovelluksia: luettelo näyttää viimeisen 12 tunnin aikana käytetyt. Napautus pysäyttää niiden taustaprosessit; pitkä painallus avaa tietosivun, jossa „Pakota pysäytys“ on mahdollinen. Etualan palvelua käyttävää sovellusta (musiikki, puhelu, seuranta) ei pysäytetä napautuksella.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Viimeisimpien sovellusten luetteloon Android vaatii luvan „Käyttötietojen käyttö“: paina painiketta, valitse PhoneSDRLink, salli se ja palaa tänne.
+Allow access (Settings)	Salli käyttö (Asetukset)
+Also show system apps	Näytä myös järjestelmäsovellukset
+No recent app	Ei viimeaikaisia sovelluksia
+{0} ago	{0} sitten
+Stop requested: {0}	Pysäytys pyydetty: {0}
+Hide	Piilota
+Show	Näytä
+Translator	Kääntäjä
+Equalizer	Taajuuskorjain

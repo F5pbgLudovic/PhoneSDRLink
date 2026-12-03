@@ -99,6 +99,10 @@ final class DlgSettings {
             public void onClick(View v) { showLimiter(a, (Button) v); }
         });
         Ui.paint(limB, st.limOn, Ui.on());
+        final Button monB = add(col, a, monLabel(st), new View.OnClickListener() {
+            public void onClick(View v) { st.monOn = !st.monOn; st.save(); a.applyAudio(); Ui.paint((Button) v, st.monOn, Ui.on()); ((Button) v).setText(monLabel(st)); }
+        });
+        Ui.paint(monB, st.monOn, Ui.on());
         add(col, a, "Casque Sony WH-1000", new View.OnClickListener() {
             public void onClick(View v) { showSony(a); }
         });
@@ -110,6 +114,9 @@ final class DlgSettings {
             public void onClick(View v) { d.dismiss(); DlgTranslate.show(a); }   // appui long sur SET : marche / arrêt
         });
         Ui.paint(trB, a.tr != null, Ui.on());
+        add(col, a, Lang.T("Applications récentes (arrêt)", "Recent apps (stop)"), new View.OnClickListener() {
+            public void onClick(View v) { DlgApps.show(a); }
+        });
         add(col, a, Lang.T("Couleurs…", "Colours…"), new View.OnClickListener() {
             public void onClick(View v) { showColors(a); }
         });
@@ -251,6 +258,10 @@ final class DlgSettings {
         sd.show();
     }
 
+    static String monLabel(Store st) {
+        return Lang.T("Écoute de contrôle (diagnostic)", "Control listening (diagnostic)") + " : " + (st.monOn ? "ON" : "OFF");
+    }
+
     static String limLabel(Store st) {
         return Lang.T("Limiteur de niveau", "Level limiter") + " : " + (st.limOn ? st.limThr + " dB" : "OFF");
     }
@@ -262,6 +273,9 @@ final class DlgSettings {
         Dialog ld = Ui.window(a, Lang.T("Limiteur de niveau", "Level limiter"), Ui.scroll(a, col), false);
         col.addView(toggle(a, Lang.T("Limiteur de niveau", "Level limiter"), st.limOn, new CompoundButton.OnCheckedChangeListener() {
             public void onCheckedChanged(CompoundButton b, boolean on) { st.limOn = on; st.save(); a.applyAudio(); Ui.paint(owner, on, Ui.on()); owner.setText(limLabel(st)); }
+        }));
+        col.addView(toggle(a, Lang.T("Couper en dessous de 50 Hz (filtre passe-haut)", "Cut below 50 Hz (high-pass filter)"), st.hpOn, new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) { st.hpOn = on; st.save(); a.applyAudio(); }
         }));
         final TextView lv = Ui.label(a, "");
         final SeekBar sb = new SeekBar(a);

@@ -50,16 +50,29 @@
   // Le son n'en dépend pas. Les identifiants rendus ici sont très grands pour ne pas se confondre avec ceux du navigateur.
   L.eco = !!window.__sdrlinkEco;
   L.setEco = function (on) { L.eco = !!on; };
+  // Bouton « Masquer » (1.39) : la page n'est plus peinte (visibility:hidden) et ses animations ne tournent plus qu'à 1 image par seconde ;
+  // le son et la connexion continuent. Non mémorisé : l'application le remet à zéro à chaque démarrage.
+  L.hide = false;
+  L.setHide = function (on) {
+    L.hide = !!on;
+    var st = document.getElementById('__sdrlinkHide');
+    if (L.hide && !st) {
+      st = document.createElement('style');
+      st.id = '__sdrlinkHide';
+      st.textContent = 'html,html *{visibility:hidden !important} html{background:#000 !important}';
+      (document.head || document.documentElement).appendChild(st);
+    } else if (!L.hide && st) st.parentNode.removeChild(st);
+  };
   (function () {
     var raf = window.requestAnimationFrame, caf = window.cancelAnimationFrame, gate = -1e9, seq = 0, live = {};
     if (!raf || !caf) return;
     window.requestAnimationFrame = function (cb) {
-      if (!L.eco) return raf.call(window, cb);
+      if (!L.eco && !L.hide) return raf.call(window, cb);
       var id = 1e9 + (++seq);
       var step = function (t) {
         if (!(id in live)) return;
-        if (L.eco && t !== gate) {
-          if (t - gate < 45) { live[id] = raf.call(window, step); return; }
+        if ((L.eco || L.hide) && t !== gate) {
+          if (t - gate < (L.hide ? 1000 : 100)) { live[id] = raf.call(window, step); return; }
           gate = t;
         }
         delete live[id];
@@ -113,7 +126,7 @@
         if (L.watchOn) watch(ctx);
         if (L.snrOn) snrNode(ctx);
         if (L.fmSqOn) sqNode(ctx);
-        if (L.limOn) lim(ctx);
+        if (L.limOn || L.hpOn) outChain(ctx);
       }
       return ctx.__sdrlinkIn;
     };
@@ -272,7 +285,7 @@
     };
     var nrScript = function (ctx, q) {
       var bs = 256;
-      while (bs * 2 <= ctx.sampleRate * 0.045 && bs < 4096) bs *= 2;
+      while (bs * 2 <= ctx.sampleRate * 0.17 && bs < 8192) bs *= 2;   // 170 ms de marge : la page occupe le fil principal (pages http : pas d'AudioWorklet)
       var sp = ctx.createScriptProcessor(bs, 1, 1), core = new SdrlinkNr(ctx.sampleRate, L.rnnW());
       sp.channelCount = 1;
       sp.channelCountMode = 'explicit';
@@ -427,7 +440,7 @@
     };
     var nfScript = function (ctx, q) {
       var bs = 256;
-      while (bs * 2 <= ctx.sampleRate * 0.045 && bs < 4096) bs *= 2;
+      while (bs * 2 <= ctx.sampleRate * 0.17 && bs < 8192) bs *= 2;   // 170 ms de marge : la page occupe le fil principal (pages http : pas d'AudioWorklet)
       var sp = ctx.createScriptProcessor(bs, 1, 1), core = new SdrlinkNf(ctx.sampleRate);
       sp.channelCount = 1;
       sp.channelCountMode = 'explicit';
@@ -644,44 +657,104 @@
     // Limiteur de niveau (1.38) : entre le gain (volume, muet) et la sortie. Un compresseur très raide (rapport 20:1, genou nul)
     // ramène les pointes sous le seuil au lieu de laisser le casque Bluetooth ou le traitement du téléphone les écrêter (coupures
     // sur les signaux forts). Le gain de rattrapage automatique du compresseur est annulé : le son faible ne change pas de niveau.
-    L.limOn = false; L.limThr = -10; L.limRel = 200;
+    // Filtre passe-haut 50 Hz (1.39) : rien d'utile sous 50 Hz en radio ; ces graves (souffle, ronflement, continu) prennent de la marge
+    // avant le limiteur et du débit au casque Bluetooth. Quatre pôles (2 x Butterworth). Seul le son écouté est filtré, pas celui des décodeurs.
+    L.limOn = false; L.limThr = -10; L.limRel = 200; L.hpOn = true;
     var limSet = function (ctx) {
-      var l = ctx.__sdrlinkLim;
-      if (!l) return;
+      var o = ctx.__sdrlinkOutN;
+      if (!o || !o.c) return;
       var thr = Math.max(-40, Math.min(-1, L.limThr));
-      l.c.threshold.value = thr;
-      l.c.knee.value = 0;
-      l.c.ratio.value = 20;
-      l.c.attack.value = 0.002;
-      l.c.release.value = Math.max(0.02, Math.min(2, L.limRel / 1000));
+      o.c.threshold.value = thr;
+      o.c.knee.value = 0;
+      o.c.ratio.value = 20;
+      o.c.attack.value = 0.002;
+      o.c.release.value = Math.max(0.02, Math.min(2, L.limRel / 1000));
       // gain de rattrapage du compresseur : (1 / gain pleine échelle) puissance 0,6 ; on applique son inverse
       var full = Math.pow(10, (thr + (0 - thr) / 20) / 20);
-      l.k.gain.value = Math.pow(full, 0.6);
+      o.k.gain.value = Math.pow(full, 0.6);
     };
-    var lim = function (ctx) {
+    // Chaîne de sortie : gain (volume, muet) > passe-haut 50 Hz > limiteur > sortie. Refaite à chaque changement de réglage.
+    var outChain = function (ctx) {
       var g = ctx.__sdrlinkOut;
-      if (!g || !ctx.createDynamicsCompressor || ctx.__sdrlinkLim) return;
-      var l = ctx.__sdrlinkLim = { c: ctx.createDynamicsCompressor(), k: ctx.createGain() };
-      limSet(ctx);
+      if (!g) return;
+      var o = ctx.__sdrlinkOutN || (ctx.__sdrlinkOutN = {}), tail = g;
       try { origDisconnect.call(g); } catch (e) { }
-      origConnect.call(g, l.c);
-      origConnect.call(l.c, l.k);
-      origConnect.call(l.k, ctx.destination);
+      ['h1', 'h2', 'c', 'k'].forEach(function (n) { if (o[n]) { try { origDisconnect.call(o[n]); } catch (e) { } } });
+      if (L.hpOn && ctx.createBiquadFilter) {
+        if (!o.h1) {
+          o.h1 = ctx.createBiquadFilter(); o.h1.type = 'highpass'; o.h1.frequency.value = 50; o.h1.Q.value = 0.5412;
+          o.h2 = ctx.createBiquadFilter(); o.h2.type = 'highpass'; o.h2.frequency.value = 50; o.h2.Q.value = 1.3066;
+        }
+        origConnect.call(tail, o.h1); origConnect.call(o.h1, o.h2); tail = o.h2;
+      }
+      if (L.limOn && ctx.createDynamicsCompressor) {
+        if (!o.c) { o.c = ctx.createDynamicsCompressor(); o.k = ctx.createGain(); }
+        limSet(ctx);
+        origConnect.call(tail, o.c); origConnect.call(o.c, o.k); tail = o.k;
+      }
+      origConnect.call(tail, ctx.destination);
     };
-    var unlim = function (ctx) {
-      var l = ctx.__sdrlinkLim, g = ctx.__sdrlinkOut;
-      if (!l) return;
-      ctx.__sdrlinkLim = null;
-      try { origDisconnect.call(g); origDisconnect.call(l.c); origDisconnect.call(l.k); } catch (e) { }
-      origConnect.call(g, ctx.destination);
+    L.setLimiter = function (on, thr, rel, hp) {
+      L.limOn = !!on; L.limThr = thr | 0; L.limRel = rel | 0; L.hpOn = hp !== false;
+      for (var i = 0; i < L.ctxs.length; i++) outChain(L.ctxs[i]);
     };
-    L.setLimiter = function (on, thr, rel) {
-      L.limOn = !!on; L.limThr = thr | 0; L.limRel = rel | 0;
+
+    // Écoute de contrôle (1.39, diagnostic) : compte les coupures du son (trous de silence numérique de 8 ms ou plus) à l'entrée de la chaîne
+    // (son de la page) et à la sortie (après volume), et les blocages du fil principal de la page (minuterie en retard de plus de 100 ms).
+    // Résumé dans le journal diag.log toutes les 30 s. Entrée coupée = coupure venant de la page (réseau, décodage) ; sortie seule = notre chaîne.
+    L.monOn = false;
+    var mon = { cin: 0, cout: 0, st: 0, mx: 0, last: 0, fin: 0, fout: 0, t0: 0, polls: 0 };
+    var monRun = function (a, buf) {
+      a.getFloatTimeDomainData(buf);
+      var run = 0, best = 0, k, peak = 0;
+      for (k = 0; k < buf.length; k++) {
+        var v = buf[k];
+        if (v < 1e-7 && v > -1e-7) { run++; if (run > best) best = run; } else { run = 0; if (v > peak) peak = v; else if (-v > peak) peak = -v; }
+      }
+      return { run: best, peak: peak };
+    };
+    L.setMonitor = function (on) {
+      L.monOn = !!on;
       for (var i = 0; i < L.ctxs.length; i++) {
         var c = L.ctxs[i];
-        if (L.limOn) { if (c.__sdrlinkLim) limSet(c); else lim(c); } else unlim(c);
+        if (L.monOn && c.createAnalyser && c.__sdrlinkIn && c.__sdrlinkOut) {
+          if (!c.__sdrlinkMon) {
+            var ai = c.createAnalyser(), ao = c.createAnalyser();
+            ai.fftSize = ao.fftSize = 4096;
+            origConnect.call(c.__sdrlinkIn, ai); origConnect.call(c.__sdrlinkOut, ao);
+            c.__sdrlinkMon = { ai: ai, ao: ao, bi: new Float32Array(4096), bo: new Float32Array(4096) };
+          }
+        } else if (!L.monOn && c.__sdrlinkMon) {
+          try { origDisconnect.call(c.__sdrlinkIn, c.__sdrlinkMon.ai); origDisconnect.call(c.__sdrlinkOut, c.__sdrlinkMon.ao); } catch (e) { }
+          c.__sdrlinkMon = null;
+        }
       }
+      mon.last = 0; mon.t0 = 0;
     };
+    setInterval(function () {
+      if (!L.monOn) return;
+      var now = performance.now();
+      if (mon.last && now - mon.last - 60 > 100) { mon.st++; mon.mx = Math.max(mon.mx, Math.round(now - mon.last - 60)); }
+      mon.last = now;
+      if (!mon.t0) mon.t0 = now;
+      for (var i = 0; i < L.ctxs.length; i++) {
+        var c = L.ctxs[i], m = c.__sdrlinkMon;
+        if (!m || c.state !== 'running') continue;
+        var minRun = Math.round(c.sampleRate * 0.008);
+        var ri = monRun(m.ai, m.bi);
+        if (ri.peak < 1e-6 && ri.run > 3000) continue;   // page muette (silence complet) : pas une coupure
+        mon.polls++;
+        if (ri.run >= minRun && ri.peak > 1e-6 && now - mon.fin > 120) { mon.cin++; mon.fin = now; }
+        if (L.volume > 0 && !L.sqShut) {
+          var ro = monRun(m.ao, m.bo);
+          if (ro.run >= minRun && ro.peak > 1e-6 && now - mon.fout > 120) { mon.cout++; mon.fout = now; }
+        }
+      }
+      if (now - mon.t0 >= 30000) {
+        __post('mon|Écoute : ' + Math.round((now - mon.t0) / 1000) + ' s, coupures page ' + mon.cin + ', coupures sortie ' + mon.cout + ', blocages fil principal ' + mon.st + ' (max ' + mon.mx + ' ms)');
+        mon.cin = mon.cout = mon.st = mon.mx = 0; mon.t0 = now;
+      }
+    }, 60);
 
     // Réveil de l'écran : les contextes audio suspendus repartent, et pendant 'secs' secondes on écoute si le son revient.
     L.wake = function (secs) {
@@ -862,7 +935,8 @@
     var r = L.rec;
     if (!r) { __post('mp3end'); return; }
     L.rec = null;
-    try { r.sp.onaudioprocess = null; origDisconnect.call(r.sp); origDisconnect.call(ctx_of(r), r.sp); } catch (e) { }
+    try { r.sp.onaudioprocess = null; origDisconnect.call(r.sp); } catch (e) { }
+    try { origDisconnect.call(r.ctx.__sdrlinkIn, r.sp); } catch (e) { }
     try { origDisconnect.call(r.silent); } catch (e) { }
     if (r.worker) r.worker.postMessage({ stop: true });
     else { var f = r.enc.flush(); if (f.length) r.send(new Uint8Array(f.buffer)); __post('mp3end'); }

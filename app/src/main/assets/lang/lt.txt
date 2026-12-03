@@ -878,3 +878,19 @@ Phone Bluetooth settings	Telefono Bluetooth nustatymai
 Phone sound effects	Telefono garso efektai
 Sony Headphones Connect is not installed	Sony Headphones Connect neįdiegta
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Šių nustatymų negalima keisti iš PhoneSDRLink (ausinės priima tik Sony programą): aukščiau esantys mygtukai juos atidaro tiesiogiai. Jei garsas nutrūksta esant stipriems signalams, išbandykite Headphones Connect: Sistema › Ryšio kokybė = stabilus ryšys; Garsas › DSEE Extreme = Išjungta; Multipoint = Išjungta, jei susietas kompiuteris ar kitas įrenginys; Adaptive Sound Control ir Speak-to-Chat = Išjungta. Telefone: garso efektai (Dolby / Dirac) = Išjungta. Gali padėti ir SET lygio ribotuvas.
+Cut below 50 Hz (high-pass filter)	Nukirpti žemiau 50 Hz (aukštų dažnių filtras)
+Control listening (diagnostic)	Kontrolinis klausymas (diagnostika)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR http puslapyje: apdorojama puslapio pagrindinėje gijoje, garsas gali pablogėti (aidas, pertrūkiai). Prireikus išjunkite DNF/DNR SET.
+Recent apps (stop)	Neseniai naudotos programos (sustabdyti)
+Free memory: {0} MB of {1} MB	Laisva atmintis: {0} MB iš {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	„Android“ neleidžia programai matyti visų veikiančių programų: sąraše rodomos per pastarąsias 12 valandų naudotos. Palietimas sustabdo jų foninius procesus; ilgas paspaudimas atveria jų informacijos puslapį, kuriame galima „Priverstinai sustabdyti“. Programos su priekinio plano paslauga (muzika, skambutis, sekimas) palietimas nesustabdo.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Neseniai naudotų programų sąrašui „Android“ reikalauja leidimo „Naudojimo duomenų prieiga“: paspauskite mygtuką, pasirinkite PhoneSDRLink, leiskite ir grįžkite čia.
+Allow access (Settings)	Leisti prieigą (Nustatymai)
+Also show system apps	Rodyti ir sistemos programas
+No recent app	Nėra neseniai naudotų programų
+{0} ago	prieš {0}
+Stop requested: {0}	Prašoma sustabdyti: {0}
+Hide	Slėpti
+Show	Rodyti
+Translator	Vertėjas
+Equalizer	Ekvalaizeris

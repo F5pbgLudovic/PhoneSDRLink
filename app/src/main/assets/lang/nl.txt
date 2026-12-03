@@ -878,3 +878,19 @@ Phone Bluetooth settings	Bluetooth-instellingen van de telefoon
 Phone sound effects	Geluidseffecten van de telefoon
 Sony Headphones Connect is not installed	Sony Headphones Connect is niet geïnstalleerd
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Deze instellingen kunnen niet vanuit PhoneSDRLink worden gewijzigd (de koptelefoon accepteert alleen de app van Sony): de knoppen hierboven openen ze direct. Als het geluid wegvalt bij sterke signalen, probeer in Headphones Connect: Systeem › Verbindingskwaliteit = stabiele verbinding; Geluid › DSEE Extreme = Uit; Multipoint = Uit als een pc of ander apparaat is gekoppeld; Adaptive Sound Control en Speak-to-Chat = Uit. Op de telefoon: geluidseffecten (Dolby / Dirac) = Uit. De niveaubegrenzer in SET kan ook helpen.
+Cut below 50 Hz (high-pass filter)	Afsnijden onder 50 Hz (hoogdoorlaatfilter)
+Control listening (diagnostic)	Controleluisteren (diagnose)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR op een http-pagina: verwerking in de hoofdthread van de pagina, het geluid kan verslechteren (echo, haperingen). Zet DNF/DNR zo nodig uit in SET.
+Recent apps (stop)	Recente apps (stoppen)
+Free memory: {0} MB of {1} MB	Vrij geheugen: {0} MB van {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android laat een app niet alle lopende apps zien: de lijst toont de apps die de laatste 12 uur zijn gebruikt. Een tik stopt hun achtergrondprocessen; lang indrukken opent hun infopagina, waar ‘Geforceerd stoppen’ mogelijk is. Een app met een voorgronddienst (muziek, gesprek, tracking) stopt niet door een tik.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Voor de lijst met recente apps vraagt Android de toestemming ‘Toegang tot gebruiksgegevens’: druk op de knop, kies PhoneSDRLink, sta het toe en kom hier terug.
+Allow access (Settings)	Toegang toestaan (Instellingen)
+Also show system apps	Ook systeem-apps tonen
+No recent app	Geen recente app
+{0} ago	{0} geleden
+Stop requested: {0}	Stop gevraagd: {0}
+Hide	Verberg
+Show	Toon
+Translator	Vertaler
+Equalizer	Equalizer

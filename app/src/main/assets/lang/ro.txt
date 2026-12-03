@@ -878,3 +878,19 @@ Phone Bluetooth settings	Setări Bluetooth ale telefonului
 Phone sound effects	Efecte sonore ale telefonului
 Sony Headphones Connect is not installed	Sony Headphones Connect nu este instalată
 These settings cannot be changed from PhoneSDRLink (the headset only accepts Sony's app): the buttons above open them directly. If the sound cuts on strong signals, try in Headphones Connect: System › Connection quality = "Prioritize stable connection"; Sound › DSEE Extreme = Off; Multipoint connection = Off if a PC or another device is paired; Adaptive Sound Control and Speak-to-Chat = Off. On the phone: Sound effects (Dolby / Dirac) = Off. The level limiter in SET can also help.	Aceste setări nu pot fi schimbate din PhoneSDRLink (căștile acceptă doar aplicația Sony): butoanele de mai sus le deschid direct. Dacă sunetul se întrerupe la semnale puternice, încercați în Headphones Connect: Sistem › Calitatea conexiunii = conexiune stabilă; Sunet › DSEE Extreme = Oprit; Multipoint = Oprit dacă este asociat un PC sau alt dispozitiv; Adaptive Sound Control și Speak-to-Chat = Oprit. Pe telefon: efecte sonore (Dolby / Dirac) = Oprit. Poate ajuta și limitatorul de nivel din SET.
+Cut below 50 Hz (high-pass filter)	Taie sub 50 Hz (filtru trece-sus)
+Control listening (diagnostic)	Ascultare de control (diagnostic)
+DNF/DNR on an http page: processed on the page's main thread, the sound may degrade (echo, dropouts). Turn the DNF/DNR off in SET if needed.	DNF/DNR pe o pagină http: procesat pe firul principal al paginii, sunetul se poate degrada (ecou, întreruperi). Dezactivați DNF/DNR din SET la nevoie.
+Recent apps (stop)	Aplicații recente (oprire)
+Free memory: {0} MB of {1} MB	Memorie liberă: {0} MB din {1} MB
+Android does not let an app see all running apps: the list shows the apps used in the last 12 hours. A tap stops their background processes; a long press opens their info page, where "Force stop" is possible. An app with a foreground service (music, call, tracking) is not stopped by a tap.	Android nu permite unei aplicații să vadă toate aplicațiile care rulează: lista arată aplicațiile folosite în ultimele 12 ore. O atingere oprește procesele lor de fundal; o apăsare lungă deschide pagina lor, unde este posibil „Oprire forțată”. O aplicație cu serviciu în prim-plan (muzică, apel, urmărire) nu se oprește la atingere.
+To list the recent apps, Android requires the "Usage access" permission: press the button, pick PhoneSDRLink in the list and allow it, then come back here.	Pentru lista aplicațiilor recente, Android cere permisiunea „Acces la datele de utilizare”: apăsați butonul, alegeți PhoneSDRLink, permiteți-l și reveniți aici.
+Allow access (Settings)	Permite accesul (Setări)
+Also show system apps	Arată și aplicațiile de sistem
+No recent app	Nicio aplicație recentă
+{0} ago	acum {0}
+Stop requested: {0}	Oprire solicitată: {0}
+Hide	Ascunde
+Show	Arată
+Translator	Traducător
+Equalizer	Egalizor
